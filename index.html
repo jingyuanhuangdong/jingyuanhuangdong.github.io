@@ -36,6 +36,7 @@ main.wrap{padding-top:24px;padding-bottom:35px}.page-head{display:flex;justify-c
 .axis-label {text-align:center;font-size:14px;color:#526576;margin:4px 0 14px}
 .recordings-log .scroll-table {max-height:480px}
 .recordings-log th {position:sticky;top:0;z-index:1}
+.recordings-error {margin:0 0 12px}
 .heat-hint {color:#4f6578;font-size:14px;margin:0 14px 14px;min-height:22px}
 .heat-select {margin-left:auto}
 .heat-select button {padding:6px 14px}
@@ -62,7 +63,6 @@ const MEDIA = [{"poster": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//g
 const PAGE = document.getElementById('page');
 const TIP = document.getElementById('tip');
 const TODAY = '2026-12-12';
-const DEMO_MONTH = TODAY.slice(0,7);
 const DEMO_START = Date.parse(`${TODAY}T10:40:20+08:00`);
 const OPENED_AT = performance.now();
 const DEMO_CYCLE = 930;
@@ -81,7 +81,7 @@ const archiveEvents = [
   {id:'H-002',station:4,date:'2026-11-30',time:'11:46:24',type:'顶针告警',message:'下料阶段顶针持续出现，达到 10 秒告警阈值。',seek:2.3},
   {id:'H-001',station:1,date:'2026-11-18',time:'08:39:57',type:'手动暂停',message:'已手动暂停晃动检测，继续保留样片画面。',seek:0}
 ];
-const state={page:'live',station:1,from:'2026-12-06',to:TODAY,day:TODAY,start:'08:00',end:'09:00',analysisByPeriod:false,days:7,minutes:60,metric:'high',hour:10,slotComparison:true,slotDate:TODAY,manual:new Set(),eventStation:'all',eventType:'all',eventMonth:DEMO_MONTH,eventDay:'',selected:'A-002',report:null,scenario:false};
+const state={page:'live',station:1,from:'2026-12-06',to:TODAY,day:TODAY,start:'08:00',end:'09:00',analysisByPeriod:false,days:7,minutes:60,metric:'high',hour:10,slotComparison:true,slotDate:TODAY,manual:new Set(),eventStation:'all',eventType:'all',...eventMonthRange(TODAY),selected:'A-002',report:null,scenario:false};
 const THRESHOLDS = {a:0.040,b:0.080,pin:10,operator:0.8};
 const config = (()=>{try{return JSON.parse(localStorage.getItem('wafer.ui.thresholds')||'{}')||{}}catch{return {}}})();
 const manualPeriods = new Map(STATIONS.map(({id})=>[id,[]]));
@@ -489,17 +489,26 @@ function showHour(event) {
 }
 PAGE.addEventListener('pointerover',showHour);
 PAGE.addEventListener('focusin',showHour);
+function eventMonthRange(day){
+  const [year,month]=day.split('-').map(Number);
+  const last=new Date(Date.UTC(year,month,0)).toISOString().slice(0,10);
+  return {eventFrom:`${day.slice(0,7)}-01T00:00`,eventTo:`${last}T23:59`};
+}
 function recordings(){
-  const monthEvents=[...events,...archiveEvents].filter(e=>e.date.slice(0,7)===state.eventMonth);
-  const dates=[...new Set(monthEvents.map(e=>e.date))].sort().reverse();
-  const rows=monthEvents.filter(e=>(!state.eventDay||state.eventDay===e.date)
-    &&(state.eventStation==='all'||Number(state.eventStation)===e.station)
-    &&(state.eventType==='all'||state.eventType===e.type));
+  const rows=[...events,...archiveEvents].filter(e=>{
+    const minute=`${e.date}T${e.time.slice(0,5)}`;
+    return minute>=state.eventFrom&&minute<=state.eventTo
+      &&(state.eventStation==='all'||Number(state.eventStation)===e.station)
+      &&(state.eventType==='all'||state.eventType===e.type);
+  });
   rows.sort((a,b)=>b.date.localeCompare(a.date)||b.time.localeCompare(a.time));
   const active=rows.find(e=>e.id===state.selected)||rows[0];state.selected=active?.id??null;
   const source=active?MEDIA[active.station-1]:null;
-  return header('录像与日志','选择月份查看整月事件，也可以按日期、工位和事件类型缩小范围。')
-    +`<div class="filters">${field('月份','eventMonth','month')}${selectField('日期','eventDay',[['','全月'],...dates.map(date=>[date,date])])}${selectField('工位','eventStation',[['all','全部工位'],...stationOptions])}${selectField('事件类型','eventType',[['all','全部事件'],...['晃动告警','顶针告警','人工干涉','手动暂停','正常运行'].map(x=>[x,x])])}</div>
+  const dateTimeField=(label,key)=>`<label class="field">${label}<input name="${key}" type="datetime-local" required value="${state[key]}"></label>`;
+  const choice=(label,key,options)=>`<label class="field">${label}<select name="${key}">${searchOptions(options,state[key])}</select></label>`;
+  return header('录像与日志','按北京时间选择起止日期和时刻，点击事件查看对应录像。')
+    +`<form class="filters" id="event-filters">${dateTimeField('开始时间','eventFrom')}${dateTimeField('结束时间','eventTo')}${choice('工位','eventStation',[['all','全部工位'],...stationOptions])}${choice('事件类型','eventType',[['all','全部事件'],...['晃动告警','顶针告警','人工干涉','手动暂停','正常运行'].map(x=>[x,x])])}<button type="submit" class="btn primary">查询</button>${button('本月','event-this-month')}</form>
+    <p id="event-range-error" class="error recordings-error hidden" role="alert"></p>
     <div class="details-grid"><section class="card recordings-log"><div class="card-head"><h2>事件日志</h2><span class="small muted">${rows.length} 条</span></div>${logTable(rows)}</section>
     <section class="card"><div class="card-head"><h2>事件回放</h2>${active?tag(stationName(active.station),'idle'):''}</div><div class="card-body">${active?`<video class="clip" id="player" controls playsinline preload="metadata" poster="${source.poster}" data-seek="${active.seek}"><source type="video/mp4" src="${source.clip}"></video><div class="player-copy"><strong>${active.date} ${active.time} ${active.type}</strong><span class="muted">${active.message}</span><span class="small muted">演示片段，已定位到片段内第 ${active.seek} 秒。</span></div>`:'<p class="dim">当前筛选范围暂无可回放的事件。</p>'}</div></section></div>`;
 }
@@ -816,8 +825,7 @@ function replay(id){
     PAGE.querySelector('.recordings-log tr.selected button')?.focus({preventScroll:true});
     return;
   }
-  state.eventStation='all';state.eventType='all';state.eventDay='';
-  state.eventMonth=entry.date.slice(0,7);
+  Object.assign(state,eventMonthRange(entry.date),{eventStation:'all',eventType:'all'});
   navigate('events');
 }
 function toggle(station){
@@ -876,7 +884,13 @@ function simulate(){
 document.addEventListener('click',event=>{
   const control=event.target.closest('[data-action]');if(!control)return;
   const {action,id,value,page}=control.dataset;
-  const actions={nav:()=>navigate(page),'all-events':()=>{state.eventStation='all';state.eventType='all';state.eventDay='';state.eventMonth=eventDateTime(liveNow).date.slice(0,7);navigate('events');},
+  const thisMonth=()=>eventMonthRange(eventDateTime(liveNow).date);
+  const actions={nav:()=>navigate(page),'all-events':()=>{Object.assign(state,thisMonth(),{eventStation:'all',eventType:'all'});navigate('events');},
+    'event-this-month':()=>{
+      const form=control.form;
+      for(const [key,value] of Object.entries(thisMonth()))form.elements.namedItem(key).value=value;
+      form.requestSubmit();
+    },
     drill:()=>{state.station=Number(id);navigate('vertical');const section=document.getElementById(`vertical-${id}`);section.focus({preventScroll:true});section.scrollIntoView({block:'nearest'});},
     'pin-count':()=>{
       const expand=control.getAttribute('aria-expanded')==='false';
@@ -896,12 +910,7 @@ document.addEventListener('change',event=>{
   const field=event.target.dataset.field;if(!field)return;
   const value=event.target.value;
   if((field==='from'||field==='to'||field==='day')&&(!value||Number.isNaN(ms(value))))return;
-  if(field==='eventMonth'){
-    if(value&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(value))return;
-    state.eventMonth=value||eventDateTime(liveNow).date.slice(0,7);
-    state.eventDay='';
-    state.selected=null;
-  }else if(field==='days'){
+  if(field==='days'){
     state.days=Math.min(31,Math.max(1,Math.trunc(Number(value))||1));state.from=shiftDay(state.to,-state.days+1);
   }else{
     state[field]=field==='station'||field==='minutes'?Number(value):value;
@@ -914,6 +923,19 @@ document.addEventListener('change',event=>{
   state.report=null;render();
 });
 document.addEventListener('submit',event=>{
+  if(event.target.id==='event-filters'){
+    event.preventDefault();
+    const filters=Object.fromEntries(new FormData(event.target));
+    if(filters.eventFrom>filters.eventTo){
+      const error=document.getElementById('event-range-error');
+      error.textContent='结束时间须在开始时间或之后。';error.classList.remove('hidden');
+      return;
+    }
+    Object.assign(state,filters);
+    render();
+    document.querySelector('#event-filters button[type="submit"]').focus({preventScroll:true});
+    return;
+  }
   if(event.target.id!=='config')return;
   event.preventDefault();
   const proposed=Object.fromEntries([...new FormData(event.target)].map(([k,v])=>[k,Number(v)]));
