@@ -69,7 +69,7 @@ const DEMO_CYCLE = 930;
 const NAV = [['live','实时监控'],['vertical','按天统计'],['horizontal','按时段统计'],['events','录像与日志'],['ai','AI 分析'],['settings','参数设置']];
 const STATIONS = [420,550,380,744].map((phase,i)=>({id:i+1,phase}));
 const NORMAL_MESSAGE = '工位持续平稳运行，晃动保持低档。';
-const INTERFERENCE_MESSAGE = '识别到人工干涉。检测继续，晃动读数可能受影响。';
+const INTERFERENCE_MESSAGE = '识别到人工干涉，已暂停晃动检测。干涉结束后自动继续检测。';
 const events = [
   {id:'A-003',station:3,date:TODAY,time:'10:36:24',type:'人工干涉',message:INTERFERENCE_MESSAGE,seek:0.8},
   {id:'A-002',station:2,date:TODAY,time:'10:34:08',type:'晃动告警',message:'连续 6 帧高档，进入 ALERT。',seek:3.2},
@@ -134,7 +134,7 @@ function hourRow(station,date,hour) {
   const middle = 9 + station*1.3 + (seed%8)*1.2 + 3*wave;
   const interference = seed%5===0 ? 0 : 1.2 + (seed%6)*.8;
   const other = 8 + (seed%7)*1.4;
-  const valid = 100 - other;
+  const valid = 100 - interference - other;
   const low = valid - high - middle;
   const pins = seed%11===0 ? 1 : 0;
   return {station,date,hour,work,high,middle,low,valid,interference,other,
@@ -177,8 +177,7 @@ function stageAt(station,cycle,time){
   return '生长期';
 }
 function offsetAt(station,cycle,time){
-  const stage=stageAt(station,cycle,time);
-  if(stage!=='生长期'&&stage!=='人工干涉')return null;
+  if(stageAt(station,cycle,time)!=='生长期')return null;
   const phase=time-cycle.start;
   const wave=Math.sin(phase/24+station.id)*.012+Math.sin(phase/8)*.007;
   const peak=.053*Math.exp(-Math.pow((phase-550)/32,2));
@@ -246,7 +245,7 @@ function sampleWobble(station,time,log=false) {
   const cycle=cycleAt(station,time);
   const grade=gradeFor(offsetAt(station,cycle,time),thresholds(station.id));
   countGrade(detector,grade);
-  detector.normal=grade==='低'&&stageAt(station,cycle,time)==='生长期';
+  detector.normal=grade==='低';
   if(!log)return false;
   const alarmStarted=detector.alert&&!wasAlert;
   const normalStarted=detector.normal&&!wasNormal;
@@ -301,10 +300,10 @@ function displayStation(station){
   const offset=offsetAt(station,cycle,liveNow);
   const grade=gradeFor(offset,thresholds(id));
   const interfered=stage==='人工干涉';
-  const reading={id,stage,pin,offset,grade,note:interfered?'人工干涉 · 持续检测':''};
+  const reading={id,stage,pin,offset,grade,note:interfered?'人工干涉 · 暂停晃动检测':''};
   if(pin?.alarm)return {...reading,status:'顶针告警',style:'high'};
   if(id===2&&baseStage)return {id,stage:'生长期',pin:null,...baseStage};
-  if(offset===null)return {...reading,status:stage,style:'idle'};
+  if(offset===null)return {...reading,status:interfered?'暂停晃动检测':stage,style:'idle'};
   const detector=wobble.get(id);
   if (detector.alert) return {...reading,status:'晃动告警',style:'high'};
   if (grade==='高') return {...reading,status:`高档确认 ${detector.high}/${CONFIRM_FRAMES}`,style:'medium'};
@@ -312,7 +311,7 @@ function displayStation(station){
     const status=detector.middle>=CONFIRM_FRAMES?'中档警告':`中档确认 ${detector.middle}/${CONFIRM_FRAMES}`;
     return {...reading,status,style:'medium'};
   }
-  return {...reading,status:interfered?'人工干涉':'正常运行',style:interfered?'idle':'normal'};
+  return {...reading,status:'正常运行',style:'normal'};
 }
 function logStyle(type){return type==='晃动告警'||type==='顶针告警'?'high':type==='正常运行'?'normal':'idle';}
 function logTable(rows){
@@ -336,14 +335,14 @@ function live(){
         <span class="legend" data-part="share"></span><canvas id="mini-${id}" role="img" aria-label="${stationName(id)}高档和中档占比"></canvas><span class="trend-top"><span class="trend-times" data-part="times"></span><small>查看历史</small></span></button><p class="limit-note"><span class="legend"><i class="limit"></i>偏移高档线 ${limit}</span></p></section></section>`;
     }).join('')}</div></div>
     <section class="card home-logs"><div class="card-head"><h2>最近事件</h2><div class="inline">${button(state.scenario?'停止告警演示':'演示晃动告警','simulate')}${button('全部日志','all-events')}</div></div><div id="live-logs">${logTable(events.slice(0,4))}</div></section>
-    ${helpLine('人工干涉期间继续检测，晃动读数可能受影响。Pin 只在下料阶段计时，从出现到消失记一次。演示曲线和告警为模拟数据。')}`;
+    ${helpLine('人工干涉期间暂停晃动检测，偏移曲线留空。干涉结束后自动继续检测。Pin 只在下料阶段计时，从出现到消失记一次。演示曲线和告警为模拟数据。')}`;
 }
 function refreshLiveStatus(){
   const active=STATIONS.map(displayStation);
   const alarms=active.filter(s=>s.status==='晃动告警').length;
   const pins=active.filter(s=>s.pin?.alarm).length;
   const interferenceCount=active.filter(s=>s.stage==='人工干涉').length;
-  document.getElementById('live-summary').innerHTML=`<span><span class="dot tone-normal"></span>4 路演示画面</span><span><span class="dot tone-high"></span>${alarms} 个晃动告警</span><span>${pins} 个顶针告警</span><span>${interferenceCount} 路人工干涉</span>`;
+  document.getElementById('live-summary').innerHTML=`<span><span class="dot tone-normal"></span>4 路演示画面</span><span><span class="dot tone-high"></span>${alarms} 个晃动告警</span><span>${pins} 个顶针告警</span><span>${interferenceCount} 路因人工干涉暂停晃动检测</span>`;
   active.forEach(s=>{
     const card=document.querySelector(`[data-station="${s.id}"]`);
     const part=name=>card.querySelector(`[data-part="${name}"]`);
@@ -548,7 +547,7 @@ function reportFor() {
     <section><h3>数据缺口</h3>
       <div class="scroll-table"><table class="grid-table"><thead><tr><th>工位</th><th>有效工作时间及占比</th><th>人工干涉时间及占比</th></tr></thead>
       <tbody>${gaps}</tbody></table></div>
-      <p class="small">有效工作时间为高、中、低三档的合计时长，包含人工干涉期间的检测时长。两项占比分别除以各工位实际工作时长。</p>
+      <p class="small">有效工作时间为高、中、低三档的合计时长。人工干涉期间暂停晃动检测，干涉时长单独统计。两项占比分别按各工位实际工作时长计算。</p>
     </section>`;
 }
 function analysis() {
@@ -717,7 +716,12 @@ function liveCharts(station){
     }
     const cycle=cycleAt(station,time);
     const offset=offsetAt(station,cycle,time);
-    showTip(event,`${clockTime(time,8)}\n${offset===null?'该时刻无生长偏移数据':`生长期 ${clockTime(cycle.growth)} 开始 · 偏移 ${cm(offset)}`}\n高档阈值 ${cm(limit)}`);
+    if(offset===null){
+      const reason=stageAt(station,cycle,time)==='人工干涉'?'人工干涉期间暂停晃动检测':'该时刻无生长偏移数据';
+      showTip(event,`${clockTime(time,8)}\n${reason}`);
+      return;
+    }
+    showTip(event,`${clockTime(time,8)}\n生长期 ${clockTime(cycle.growth)} 开始 · 偏移 ${cm(offset)}\n高档阈值 ${cm(limit)}`);
   });
   canvas.addEventListener('pointerleave',()=>TIP.classList.add('hidden'));
   plot(`mini-${id}`,[],[],'line',{mini:true,read:()=>{
