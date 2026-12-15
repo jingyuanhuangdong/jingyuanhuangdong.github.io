@@ -9,11 +9,11 @@
 :root{color-scheme:light;--bg:#f3f5f8;--white:#fff;--ink:#172435;--muted:#596c7d;--rule:#dce4eb;--nav:#152538;--teal:#087969;--red:#c7433e;--amber:#826800;--green:#18775e;--soft:#eef3f6;--focus:#087b70;--shadow:0 2px 6px #1724350b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-size:15px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}button:disabled,input:disabled{cursor:default;opacity:.57}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #18a69b;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:27px;line-height:1.3;letter-spacing:.015em}h2{font-size:18px}h3{font-size:16px}.number{font-variant-numeric:tabular-nums;white-space:nowrap}.muted{color:var(--muted)}.small{font-size:13px}.hidden{display:none!important}.wrap{max-width:1680px;margin:0 auto;padding:0 32px}.top{background:var(--nav);color:#fff}.top-row{display:flex;justify-content:space-between;align-items:center;height:61px;gap:14px}.brand,.top-info,.header-actions,.tag,.inline,.nav-list{display:flex;align-items:center;gap:10px}.brand{font-size:20px;font-weight:700;letter-spacing:.045em;white-space:nowrap}.brand-icon{width:29px;height:29px;border:2px solid #67d2bc;border-radius:6px;position:relative;flex:0 0 auto}.brand-icon:before{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:5px;border:2px solid #67d2bc;border-radius:50%}.top-info{font-size:13px;color:#cbdae6;white-space:nowrap}.demo-tag{border:1px solid #667d91;border-radius:4px;color:#e1f0f7;padding:3px 8px}.navigation{background:#fff;border-bottom:1px solid var(--rule)}.nav-list{gap:25px;overflow-x:auto}.nav-list button{position:relative;border:0;background:none;padding:13px 1px 12px;white-space:nowrap;color:#4f6071;font-size:14px}.nav-list button[aria-current=page]{color:var(--teal);font-weight:700}.nav-list button[aria-current=page]:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--teal);border-radius:2px 2px 0 0}
 main.wrap{padding-top:24px;padding-bottom:35px}.page-head{display:flex;justify-content:space-between;gap:19px;align-items:center;margin-bottom:18px}.page-head p{font-size:14px;color:var(--muted);margin-top:4px}.header-actions{flex-wrap:wrap;justify-content:flex-end}.status-summary{display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:14px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:.07em}.tone-normal{color:var(--green)}.tone-high{color:var(--red)}.tone-medium{color:var(--amber)}.tone-idle{color:#54677c}.tag{display:inline-flex;gap:4px;font-size:13px;line-height:1.15;white-space:nowrap;padding:4px 7px;border-radius:4px;font-weight:600}.tag.normal{background:#e9f5ef;color:#09664e}.tag.high{background:#fcefed;color:#ae322f}.tag.medium{background:#fff2a0;color:#695400}.tag.idle{background:#eaf0f5;color:#4e6377}.btn{border:1px solid var(--rule);border-radius:5px;background:white;color:var(--ink);padding:7px 12px;font-weight:600;font-size:14px;white-space:nowrap}.btn:hover:not(:disabled){background:#edf5f4;border-color:#bbd4cf}.primary{background:var(--teal);border-color:var(--teal);color:white}.primary:hover:not(:disabled){background:#006658;color:white}.link{background:none;border:0;padding:3px 0;color:var(--teal);font-weight:600}.link:hover{text-decoration:underline}.card{background:var(--white);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow)}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid #ebf0f4}.card-body{padding:15px}.board-scroll{overflow-x:auto;padding-bottom:5px}.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;min-width:960px}
-.station{min-width:0;overflow:hidden}.station .card-head{padding:10px 12px;min-height:49px}.station h2{font-size:17px}.camera{position:relative;aspect-ratio:16/9;background:#17212a;overflow:hidden;margin:0 10px;border-radius:4px}.camera video{display:block;width:100%;height:100%;object-fit:cover}.camera.alarm:after{content:"";position:absolute;inset:0;border:3px solid #ed5a51;pointer-events:none;animation:alert-border 2s steps(1,end) infinite}.camera-badge{position:absolute;top:7px;left:7px;color:white;background:#172331dd;padding:3px 6px;border-radius:3px;font-size:12px;line-height:1.2}.camera-badge.alert{background:#b53732}.camera-note{position:absolute;left:5px;right:5px;bottom:5px;text-align:center;background:#172331e8;color:#fff;padding:4px 5px;font-size:13px;border-radius:3px}.station-meta{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:9px 11px 8px;font-size:13px;color:var(--muted)}.station-meta strong{color:var(--ink);font-size:16px}.station-meta .link{font-size:12px}.station-meta .tag{margin-left:3px;padding:3px 5px;font-size:12px}.trend{display:block;width:100%;padding:9px 11px 6px;background:white;border:0;border-top:1px solid #e9eff3;text-align:left}.trend:hover{background:#f4faf8}.trend-top{display:flex;align-items:center;justify-content:space-between;gap:3px}.trend-title{font-weight:700;font-size:13px;color:var(--ink)}.trend small{font-size:12px;color:var(--teal);white-space:nowrap}.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.legend .hi{background:#c94843}.legend .me{background:#f2c300}.legend .lo{background:#24927c}.trend .legend{gap:8px;margin-top:4px;font-size:12px}.trend canvas{height:60px;width:100%;display:block}.trend-times{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.station{min-width:0;overflow:hidden}.station .card-head{padding:10px 12px;min-height:49px}.station h2{font-size:17px}.camera{position:relative;aspect-ratio:16/9;background:#17212a;overflow:hidden;margin:0 10px;border-radius:4px}.camera video{display:block;width:100%;height:100%;object-fit:cover}.camera.alarm:after{content:"";position:absolute;inset:0;border:3px solid #ed5a51;pointer-events:none;animation:alert-border 2s steps(1,end) infinite}.camera-badge{position:absolute;top:7px;left:7px;color:white;background:#172331dd;padding:3px 6px;border-radius:3px;font-size:12px;line-height:1.2}.camera-badge.alert{background:#b53732}.camera-note{position:absolute;left:5px;right:5px;bottom:5px;text-align:center;background:#172331e8;color:#fff;padding:4px 5px;font-size:13px;border-radius:3px}.station-meta{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:9px 11px 8px;font-size:13px;color:var(--muted)}.station-meta strong{color:var(--ink);font-size:16px}.station-meta .tag{margin-left:3px;padding:3px 5px;font-size:12px}.trend{display:block;width:100%;padding:9px 11px 6px;background:white;border:0;border-top:1px solid #e9eff3;text-align:left}.trend:hover{background:#f4faf8}.trend-top{display:flex;align-items:center;justify-content:space-between;gap:3px}.trend-title{font-weight:700;font-size:13px;color:var(--ink)}.trend small{font-size:12px;color:var(--teal);white-space:nowrap}.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.legend .hi{background:#c94843}.legend .me{background:#f2c300}.legend .lo{background:#24927c}.trend .legend{gap:8px;margin-top:4px;font-size:12px}.trend canvas{height:60px;width:100%;display:block}.trend-times{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .home-logs{margin-top:15px}.scroll-table{overflow:auto}.grid-table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:14px}.grid-table th{font-weight:600;color:#516275;background:#f7f9fb}.grid-table td,.grid-table th{padding:10px 14px;border-bottom:1px solid #e8eef2}.grid-table tr:last-child td{border-bottom:0}.grid-table .selected{background:#eef8f7}.grid-table td:last-child,.grid-table th:last-child{text-align:right}.grid-table .empty{color:var(--muted);text-align:left}.bottom-note{font-size:13px;color:var(--muted);margin:10px 1px 0}.filters{display:flex;align-items:end;flex-wrap:wrap;gap:10px 16px;background:#fff;border:1px solid var(--rule);border-radius:7px;padding:11px 13px;margin-bottom:14px}.field{display:grid;gap:4px;color:var(--muted);font-size:13px}.field select,.field input{height:34px;padding:4px 8px;min-width:110px;background:#fff;border:1px solid #cbd7e0;border-radius:4px;color:var(--ink);font-size:14px}.field input[type=number]{width:94px;min-width:74px}.seg{display:flex;gap:0;align-self:end;align-items:center;border:1px solid #ccd7e1;border-radius:5px;overflow:hidden}.seg button{border:0;padding:6px 12px;background:white;color:#40586a;white-space:nowrap;font-size:14px}.seg button[aria-pressed=true]{background:#e3f2ef;color:#06675a;font-weight:700}.seg button+button{border-left:1px solid #ccd7e1}.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.chart-card canvas{display:block;width:100%;height:254px}.chart-card .card-body{padding:8px 14px 11px}.chart-card .card-head{min-height:53px;flex-wrap:wrap}.wide-chart canvas{height:305px}.standalone{margin-top:14px}.info-strip{padding:9px 12px;border-radius:5px;background:#eaf3f5;color:#294f59;font-size:14px;margin:0 0 13px}.details-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px;align-items:start}.clip{display:block;width:100%;background:#19242f;max-height:350px;aspect-ratio:16/9;border-radius:4px}.player-copy{display:grid;gap:6px;margin-top:9px}.report{display:grid;gap:12px}.report p{color:var(--muted);margin-top:4px}.controls-row{display:flex;gap:13px;flex-wrap:wrap;align-items:end}.allowed{color:var(--green);margin-top:9px}.error{color:var(--red);margin-top:9px}.status-tip{min-height:1.3em;margin-top:8px;font-size:13px;color:var(--muted)}.threshold-form{margin-top:14px}.tip{position:fixed;z-index:10;background:#20334a;color:white;font-size:13px;line-height:1.6;padding:6px 9px;border-radius:5px;pointer-events:none;white-space:pre;box-shadow:0 3px 12px #15253850}.notice{position:fixed;bottom:20px;right:20px;z-index:9;background:#183246;color:white;font-size:14px;padding:8px 13px;border-radius:5px;box-shadow:0 3px 12px #15253855}.dim{color:var(--muted);font-size:14px}.tap-note{display:none}
 @keyframes alert-border{0%,100%{border-color:#f96a62}50%{border-color:#de4d4380}}
 @media(prefers-reduced-motion:reduce){.camera.alarm:after{animation:none;border-color:#ed5a51}}
-.station-meta{flex-wrap:wrap}.station-meta>span,.station-meta .link,.home-logs .card-head h2{white-space:nowrap}.station-meta .link{flex:0 0 auto}.home-logs .card-head{flex-wrap:wrap}
+.station-meta{flex-wrap:wrap}.station-meta>span,.home-logs .card-head h2{white-space:nowrap}.home-logs .card-head{flex-wrap:wrap}
 .roi-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #live-summary{margin:-4px 0 11px}.trend-times{gap:6px}.distribution .trend-title{line-height:1.25}
 .parameter-group{min-width:0;margin:0 0 16px;padding:10px 12px 12px;border:1px solid var(--rule);border-radius:5px}.parameter-group legend{padding:0 5px;font-weight:700;font-size:14px}.parameter-group p{margin-top:6px}.parameter-group .controls-row{row-gap:8px}
@@ -68,25 +68,25 @@ const OPENED_AT = performance.now();
 const DEMO_CYCLE = 930;
 const NAV = [['live','实时监控'],['vertical','按天统计'],['horizontal','按时段统计'],['events','录像与日志'],['ai','AI 分析'],['settings','参数设置']];
 const STATIONS = [420,550,380,744].map((phase,i)=>({id:i+1,phase}));
-let events = [
-  {id:'A-003',station:3,date:TODAY,time:'10:36:24',type:'人工干涉',message:'识别到人工干涉画面，自动暂停晃动检测。',seek:0.8},
+const NORMAL_MESSAGE = '工位持续平稳运行，晃动保持低档。';
+const INTERFERENCE_MESSAGE = '识别到人工干涉。检测继续，晃动读数可能受影响。';
+const events = [
+  {id:'A-003',station:3,date:TODAY,time:'10:36:24',type:'人工干涉',message:INTERFERENCE_MESSAGE,seek:0.8},
   {id:'A-002',station:2,date:TODAY,time:'10:34:08',type:'晃动告警',message:'连续 6 帧高档，进入 ALERT。',seek:3.2},
-  {id:'A-001',station:1,date:TODAY,time:'10:25:56',type:'正常运行',message:'偏移已降到高档阈值以下，解除晃动告警。',seek:5.5}
+  {id:'A-001',station:1,date:TODAY,time:'10:25:56',type:'正常运行',message:NORMAL_MESSAGE,seek:5.5}
 ];
 const archiveEvents = [
   {id:'H-006',station:4,date:'2026-12-11',time:'15:21:10',type:'顶针告警',message:'下料阶段顶针持续出现，达到 10 秒告警阈值。',seek:2.3},
   {id:'H-005',station:2,date:'2026-12-08',time:'09:14:32',type:'晃动告警',message:'连续 6 帧高档，进入 ALERT。',seek:3.2},
-  {id:'H-004',station:3,date:'2026-12-04',time:'14:02:18',type:'人工干涉',message:'识别到人工干涉画面，自动暂停晃动检测。',seek:0.8},
-  {id:'H-003',station:1,date:'2026-12-01',time:'16:47:09',type:'正常运行',message:'偏移已降到高档阈值以下，解除晃动告警。',seek:5.5},
-  {id:'H-002',station:4,date:'2026-11-30',time:'11:46:24',type:'顶针告警',message:'下料阶段顶针持续出现，达到 10 秒告警阈值。',seek:2.3},
-  {id:'H-001',station:1,date:'2026-11-18',time:'08:39:57',type:'手动暂停',message:'已手动暂停晃动检测，继续保留样片画面。',seek:0}
+  {id:'H-004',station:3,date:'2026-12-04',time:'14:02:18',type:'人工干涉',message:INTERFERENCE_MESSAGE,seek:0.8},
+  {id:'H-003',station:1,date:'2026-12-01',time:'16:47:09',type:'正常运行',message:NORMAL_MESSAGE,seek:5.5},
+  {id:'H-002',station:4,date:'2026-11-30',time:'11:46:24',type:'顶针告警',message:'下料阶段顶针持续出现，达到 10 秒告警阈值。',seek:2.3}
 ];
-const state={page:'live',station:1,from:'2026-12-06',to:TODAY,day:TODAY,start:'08:00',end:'09:00',analysisByPeriod:false,days:7,minutes:60,metric:'high',hour:10,slotComparison:true,slotDate:TODAY,manual:new Set(),eventStation:'all',eventType:'all',...eventMonthRange(TODAY),selected:'A-002',report:null,scenario:false};
+const state={page:'live',station:1,from:'2026-12-06',to:TODAY,day:TODAY,start:'08:00',end:'09:00',analysisByPeriod:false,days:7,minutes:60,metric:'high',hour:10,slotComparison:true,slotDate:TODAY,eventStation:'all',eventType:'all',...eventMonthRange(TODAY),selected:'A-002',report:null,scenario:false};
 const THRESHOLDS = {a:0.040,b:0.080,pin:10,operator:0.8};
 const config = (()=>{try{return JSON.parse(localStorage.getItem('wafer.ui.thresholds')||'{}')||{}}catch{return {}}})();
-const manualPeriods = new Map(STATIONS.map(({id})=>[id,[]]));
 const pinAlerts = new Set();
-const wobble = new Map(STATIONS.map(({id})=>[id,{alert:false,high:0,middle:0}]));
+const wobble = new Map(STATIONS.map(({id})=>[id,resetDetection({})]));
 const seriesColors = ['#c94843','#f2c300','#24927c'];
 let plots=[];let noticeTimer;let flowTimer;let flowIndex=0;let baseStage=null;
 let liveNow=0;
@@ -132,12 +132,12 @@ function hourRow(station,date,hour) {
   const work = (34 + seed%25) / 60;
   const high = [7,23,4,14][station-1] * (1 + .34*wave) + (seed%7)*.7;
   const middle = 9 + station*1.3 + (seed%8)*1.2 + 3*wave;
-  const pause = seed%5===0 ? 0 : 1.2 + (seed%6)*.8;
+  const interference = seed%5===0 ? 0 : 1.2 + (seed%6)*.8;
   const other = 8 + (seed%7)*1.4;
-  const valid = 100 - pause - other;
+  const valid = 100 - other;
   const low = valid - high - middle;
   const pins = seed%11===0 ? 1 : 0;
-  return {station,date,hour,work,high,middle,low,valid,pause,other,
+  return {station,date,hour,work,high,middle,low,valid,interference,other,
     alarms:seed%8===0?1:0,pins,pinAppearances:1 + seed%4};
 }
 
@@ -147,7 +147,7 @@ function summarize(station,rows) {
   if (!work) return null;
   const result = {station,work,date:rows[0].date,alarms:sum('alarms'),
     pins:sum('pins'),pinAppearances:sum('pinAppearances')};
-  for (const key of ['high','middle','low','valid','pause','other']) {
+  for (const key of ['high','middle','low','valid','interference','other']) {
     result[key] = rows.reduce((total,row)=>total+row[key]*row.work,0) / work;
   }
   return result;
@@ -177,7 +177,8 @@ function stageAt(station,cycle,time){
   return '生长期';
 }
 function offsetAt(station,cycle,time){
-  if(stageAt(station,cycle,time)!=='生长期'||manualPeriods.get(station.id).some(period=>time>=period.start&&(period.end===null||time<period.end)))return null;
+  const stage=stageAt(station,cycle,time);
+  if(stage!=='生长期'&&stage!=='人工干涉')return null;
   const phase=time-cycle.start;
   const wave=Math.sin(phase/24+station.id)*.012+Math.sin(phase/8)*.007;
   const peak=.053*Math.exp(-Math.pow((phase-550)/32,2));
@@ -226,7 +227,7 @@ const CONFIRM_FRAMES = 6;
 const SAMPLE_FPS = 12;
 let sampledFrame = 0;
 function resetDetection(detector) {
-  Object.assign(detector,{alert:false,high:0,middle:0});
+  return Object.assign(detector,{alert:false,high:0,middle:0,normal:false});
 }
 function countGrade(detector,grade) {
   if (grade==='—') {
@@ -241,13 +242,18 @@ function countGrade(detector,grade) {
 function sampleWobble(station,time,log=false) {
   if (station.id===2 && baseStage) return false;
   const detector=wobble.get(station.id);
-  const wasAlert=detector.alert;
-  const grade=gradeFor(offsetAt(station,cycleAt(station,time),time),thresholds(station.id));
+  const {alert:wasAlert,normal:wasNormal}=detector;
+  const cycle=cycleAt(station,time);
+  const grade=gradeFor(offsetAt(station,cycle,time),thresholds(station.id));
   countGrade(detector,grade);
-  if (!log || grade==='—' || wasAlert===detector.alert) return false;
-  const message=detector.alert?'连续 6 帧高档，进入 ALERT。':'偏移已降到高档阈值以下，解除晃动告警。';
+  detector.normal=grade==='低'&&stageAt(station,cycle,time)==='生长期';
+  if(!log)return false;
+  const alarmStarted=detector.alert&&!wasAlert;
+  const normalStarted=detector.normal&&!wasNormal;
+  if(!alarmStarted&&!normalStarted)return false;
   events.unshift({id:`W-${station.id}-${time}`,station:station.id,...eventDateTime(time),
-    type:detector.alert?'晃动告警':'正常运行',message,seek:3.2});
+    type:alarmStarted?'晃动告警':'正常运行',
+    message:alarmStarted?'连续 6 帧高档，进入 ALERT。':NORMAL_MESSAGE,seek:alarmStarted?3.2:5.5});
   return true;
 }
 function sampleFrames() {
@@ -292,22 +298,21 @@ function displayStation(station){
   const cycle=cycleAt(station,liveNow);
   const stage=stageAt(station,cycle,liveNow);
   const pin=currentPin(station,cycle,liveNow);
-  const manual=state.manual.has(id);
   const offset=offsetAt(station,cycle,liveNow);
   const grade=gradeFor(offset,thresholds(id));
-  if(pin?.alarm)return {id,stage,pin,offset,grade,status:'顶针告警',style:'high'};
-  if(manual)return {id,stage,pin,offset:null,grade:'—',status:'已暂停',style:'idle',note:'手动暂停 · 保留画面'};
+  const interfered=stage==='人工干涉';
+  const reading={id,stage,pin,offset,grade,note:interfered?'人工干涉 · 持续检测':''};
+  if(pin?.alarm)return {...reading,status:'顶针告警',style:'high'};
   if(id===2&&baseStage)return {id,stage:'生长期',pin:null,...baseStage};
-  if(stage==='人工干涉')return {id,stage,pin,offset,grade,status:'自动暂停',style:'idle',note:'人工干涉，晃动检测暂停'};
-  if(stage!=='生长期')return {id,stage,pin,offset,grade,status:stage,style:'idle'};
+  if(offset===null)return {...reading,status:stage,style:'idle'};
   const detector=wobble.get(id);
-  if (detector.alert) return {id,stage,pin,offset,grade,status:'晃动告警',style:'high'};
-  if (grade==='高') return {id,stage,pin,offset,grade,status:`高档确认 ${detector.high}/${CONFIRM_FRAMES}`,style:'medium'};
+  if (detector.alert) return {...reading,status:'晃动告警',style:'high'};
+  if (grade==='高') return {...reading,status:`高档确认 ${detector.high}/${CONFIRM_FRAMES}`,style:'medium'};
   if (grade==='中') {
     const status=detector.middle>=CONFIRM_FRAMES?'中档警告':`中档确认 ${detector.middle}/${CONFIRM_FRAMES}`;
-    return {id,stage,pin,offset,grade,status,style:'medium'};
+    return {...reading,status,style:'medium'};
   }
-  return {id,stage,pin,offset,grade,status:'正常',style:'normal'};
+  return {...reading,status:interfered?'人工干涉':'正常运行',style:interfered?'idle':'normal'};
 }
 function logStyle(type){return type==='晃动告警'||type==='顶针告警'?'high':type==='正常运行'?'normal':'idle';}
 function logTable(rows){
@@ -322,7 +327,7 @@ function live(){
       const limit=cm(thresholds(id).b);
       return `<section class="card station" data-station="${id}" aria-label="${stationName(id)}"><div class="card-head"><h2>${stationName(id)}</h2><span data-part="status"></span></div>
         <div class="camera"><video data-feed="${id}" aria-label="${stationName(id)}演示样片" autoplay muted loop playsinline poster="${media.poster}"><source src="${media.clip}" type="video/mp4"></video><canvas class="roi-outline" data-roi="${id}" role="img" aria-label="晶圆边缘 ROI，${media.roiSource}"></canvas><span class="camera-badge"></span><span class="camera-note hidden"></span></div>
-        <div class="station-meta"><span data-part="offset"></span><button class="link" type="button" data-action="toggle" data-id="${id}">${state.manual.has(id)?'恢复检测':'暂停检测'}</button><span class="pin-status" data-part="pin"></span></div>
+        <div class="station-meta"><span data-part="offset"></span><span class="pin-status" data-part="pin"></span></div>
         <section class="live-trace" aria-label="${stationName(id)}偏移与 Pin 趋势"><h3>晃动偏移量与 Pin 状态</h3>
         <div class="legend"><span><i class="offset"></i>生长期偏移</span><span><i class="limit"></i>高档线 ${limit}</span><span><i class="pin"></i>Pin 次数</span></div>
         <canvas id="trace-${id}" role="img" aria-label="最近 ${state.minutes} 分钟的分周期晃动偏移和下料 Pin 出现次数"></canvas></section>
@@ -331,14 +336,14 @@ function live(){
         <span class="legend" data-part="share"></span><canvas id="mini-${id}" role="img" aria-label="${stationName(id)}高档和中档占比"></canvas><span class="trend-top"><span class="trend-times" data-part="times"></span><small>查看历史</small></span></button><p class="limit-note"><span class="legend"><i class="limit"></i>偏移高档线 ${limit}</span></p></section></section>`;
     }).join('')}</div></div>
     <section class="card home-logs"><div class="card-head"><h2>最近事件</h2><div class="inline">${button(state.scenario?'停止告警演示':'演示晃动告警','simulate')}${button('全部日志','all-events')}</div></div><div id="live-logs">${logTable(events.slice(0,4))}</div></section>
-    ${helpLine('蓝线按生长周期分段，暂停期间留空。Pin 只在下料阶段计时，从出现到消失记一次。演示曲线和告警为模拟数据。')}`;
+    ${helpLine('人工干涉期间继续检测，晃动读数可能受影响。Pin 只在下料阶段计时，从出现到消失记一次。演示曲线和告警为模拟数据。')}`;
 }
 function refreshLiveStatus(){
   const active=STATIONS.map(displayStation);
   const alarms=active.filter(s=>s.status==='晃动告警').length;
   const pins=active.filter(s=>s.pin?.alarm).length;
-  const paused=active.filter(s=>s.status==='已暂停'||s.status==='自动暂停').length;
-  document.getElementById('live-summary').innerHTML=`<span><span class="dot tone-normal"></span>4 路演示画面</span><span><span class="dot tone-high"></span>${alarms} 个晃动告警</span><span>${pins} 个顶针告警</span><span>${paused} 个暂停</span>`;
+  const interferenceCount=active.filter(s=>s.stage==='人工干涉').length;
+  document.getElementById('live-summary').innerHTML=`<span><span class="dot tone-normal"></span>4 路演示画面</span><span><span class="dot tone-high"></span>${alarms} 个晃动告警</span><span>${pins} 个顶针告警</span><span>${interferenceCount} 路人工干涉</span>`;
   active.forEach(s=>{
     const card=document.querySelector(`[data-station="${s.id}"]`);
     const part=name=>card.querySelector(`[data-part="${name}"]`);
@@ -507,7 +512,7 @@ function recordings(){
   const dateTimeField=(label,key)=>`<label class="field">${label}<input name="${key}" type="datetime-local" required value="${state[key]}"></label>`;
   const choice=(label,key,options)=>`<label class="field">${label}<select name="${key}">${searchOptions(options,state[key])}</select></label>`;
   return header('录像与日志','按北京时间选择起止日期和时刻，点击事件查看对应录像。')
-    +`<form class="filters" id="event-filters">${dateTimeField('开始时间','eventFrom')}${dateTimeField('结束时间','eventTo')}${choice('工位','eventStation',[['all','全部工位'],...stationOptions])}${choice('事件类型','eventType',[['all','全部事件'],...['晃动告警','顶针告警','人工干涉','手动暂停','正常运行'].map(x=>[x,x])])}<button type="submit" class="btn primary">查询</button>${button('本月','event-this-month')}</form>
+    +`<form class="filters" id="event-filters">${dateTimeField('开始时间','eventFrom')}${dateTimeField('结束时间','eventTo')}${choice('工位','eventStation',[['all','全部工位'],...stationOptions])}${choice('事件类型','eventType',[['all','全部事件'],...['晃动告警','顶针告警','人工干涉','正常运行'].map(x=>[x,x])])}<button type="submit" class="btn primary">查询</button>${button('本月','event-this-month')}</form>
     <p id="event-range-error" class="error recordings-error hidden" role="alert"></p>
     <div class="details-grid"><section class="card recordings-log"><div class="card-head"><h2>事件日志</h2><span class="small muted">${rows.length} 条</span></div>${logTable(rows)}</section>
     <section class="card"><div class="card-head"><h2>事件回放</h2>${active?tag(stationName(active.station),'idle'):''}</div><div class="card-body">${active?`<video class="clip" id="player" controls playsinline preload="metadata" poster="${source.poster}" data-seek="${active.seek}"><source type="video/mp4" src="${source.clip}"></video><div class="player-copy"><strong>${active.date} ${active.time} ${active.type}</strong><span class="muted">${active.message}</span><span class="small muted">演示片段，已定位到片段内第 ${active.seek} 秒。</span></div>`:'<p class="dim">当前筛选范围暂无可回放的事件。</p>'}</div></section></div>`;
@@ -531,7 +536,7 @@ function reportFor() {
   const statistics=rows.map(row=>`<tr><th scope="row">${stationName(row.station)}</th>
     <td class="hi-text">${percent(row.high)}</td><td>${percent(row.middle)}</td><td>${percent(row.low)}</td></tr>`).join('');
   const timeCell=(row,key)=>`<td>${durationText(row.work*row[key]/100)}<span class="percent-value">（${percent(row[key])}）</span></td>`;
-  const gaps=rows.map(row=>`<tr><th scope="row">${stationName(row.station)}</th>${timeCell(row,'valid')}${timeCell(row,'pause')}</tr>`).join('');
+  const gaps=rows.map(row=>`<tr><th scope="row">${stationName(row.station)}</th>${timeCell(row,'valid')}${timeCell(row,'interference')}</tr>`).join('');
   const dates=state.from===state.to?state.from:`${state.from} 至 ${state.to}`;
   const period=state.analysisByPeriod?`每天 ${state.start}–${state.end}`:'全天';
   return `<section><h3>分析范围</h3><p>${dates}，${period}，共 4 个工位。</p></section>
@@ -543,7 +548,7 @@ function reportFor() {
     <section><h3>数据缺口</h3>
       <div class="scroll-table"><table class="grid-table"><thead><tr><th>工位</th><th>有效工作时间及占比</th><th>人工干涉时间及占比</th></tr></thead>
       <tbody>${gaps}</tbody></table></div>
-      <p class="small">有效工作时间为高、中、低三档的合计时长。占比均按各工位实际工作时长计算，剩余时间包括准备、下料等阶段。</p>
+      <p class="small">有效工作时间为高、中、低三档的合计时长，包含人工干涉期间的检测时长。两项占比分别除以各工位实际工作时长。</p>
     </section>`;
 }
 function analysis() {
@@ -828,23 +833,9 @@ function replay(id){
   Object.assign(state,eventMonthRange(entry.date),{eventStation:'all',eventType:'all'});
   navigate('events');
 }
-function toggle(station){
-  if(station===2&&state.scenario)stopFlow();
-  const active=state.manual.has(station);
-  const periods=manualPeriods.get(station);
-  if(active){state.manual.delete(station);periods.at(-1).end=liveNow;}
-  else{state.manual.add(station);periods.push({start:liveNow,end:null});}
-  resetDetection(wobble.get(station));
-  const cycle=cycleAt(STATIONS[station-1],liveNow);
-  const inOperation=stageAt(STATIONS[station-1],cycle,liveNow)==='人工干涉';
-  events.unshift({id:`M-${Date.now()}`,station,...eventDateTime(liveNow),type:active?(inOperation?'人工干涉':'正常运行'):'手动暂停',message:active?(inOperation?'解除手动暂停，人工干涉识别仍保持自动暂停。':'已解除手动暂停。'):'已手动暂停晃动检测，继续保留样片画面。',seek:0});
-  render();announce(active?'已解除手动暂停':'已暂停演示工位');
-}
 function simulate(){
   if(state.scenario){stopFlow();render();return;}
-  if(state.manual.delete(2))manualPeriods.get(2).at(-1).end=liveNow;
-  const detector={};
-  resetDetection(detector);
+  const detector=resetDetection({});
   const {a,b}=thresholds(2);
   const timeline=[
     ...Array.from({length:CONFIRM_FRAMES},(_,i)=>({grade:'高',offset:b+.003+i*.002})),
@@ -858,13 +849,16 @@ function simulate(){
       baseStage={grade,offset,style:'medium',status:`高档确认 ${detector.high}/${CONFIRM_FRAMES}`};
     } else if (detector.alert) {
       baseStage={grade,offset,style:'high',status:'晃动告警',badge:'ALERT'};
+    } else if(grade==='中'){
+      baseStage={grade,offset,style:'medium',status:`中档确认 ${detector.middle}/${CONFIRM_FRAMES}`};
     } else {
       baseStage={grade,offset,style:'normal',status:'正常运行'};
     }
-    if(previous!==detector.alert){
+    const alarmStarted=detector.alert&&!previous;
+    if(alarmStarted||grade==='低'){
       events.unshift({id:`S-${Date.now()}`,station:2,...eventDateTime(liveNow),
-        type:detector.alert?'晃动告警':'正常运行',
-        message:detector.alert?'演示第 6 帧高档，进入 ALERT。':'演示偏移降到高档阈值以下，解除晃动告警。',seek:3.2});
+        type:alarmStarted?'晃动告警':'正常运行',
+        message:alarmStarted?'演示第 6 帧高档，进入 ALERT。':NORMAL_MESSAGE,seek:alarmStarted?3.2:5.5});
       document.getElementById('live-logs').innerHTML=logTable(events.slice(0,4));
     }
     refreshLiveStatus();
@@ -898,7 +892,7 @@ document.addEventListener('click',event=>{
       control.setAttribute('aria-label',expand?'隐藏 Pin 出现次数':'查看 Pin 出现次数');
       document.getElementById(control.getAttribute('aria-controls')).classList.toggle('hidden',!expand);
     },
-    toggle:()=>toggle(Number(id)),replay:()=>replay(id),simulate,
+    replay:()=>replay(id),simulate,
     'analysis-mode':()=>{state.analysisByPeriod=value==='slot';state.report=null;render();},
     metric:()=>{state.metric=value;render();},
     'period-view':()=>{state.slotComparison=value==='compare';render();},
