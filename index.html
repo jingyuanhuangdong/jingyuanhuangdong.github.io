@@ -6,10 +6,10 @@
 <meta name="description" content="四工位晶圆晃动监测界面，含趋势、统计、录像、分析和参数。">
 <title>晶圆晃动监测</title>
 <style>
-:root{color-scheme:light;--bg:#f3f5f8;--white:#fff;--ink:#172435;--muted:#596c7d;--rule:#dce4eb;--nav:#152538;--teal:#087969;--red:#c7433e;--amber:#a45d0b;--green:#18775e;--soft:#eef3f6;--focus:#087b70;--shadow:0 2px 6px #1724350b}
+:root{color-scheme:light;--bg:#f3f5f8;--white:#fff;--ink:#172435;--muted:#596c7d;--rule:#dce4eb;--nav:#152538;--teal:#087969;--red:#c7433e;--amber:#826800;--green:#18775e;--soft:#eef3f6;--focus:#087b70;--shadow:0 2px 6px #1724350b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-size:15px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}button:disabled,input:disabled{cursor:default;opacity:.57}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #18a69b;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:27px;line-height:1.3;letter-spacing:.015em}h2{font-size:18px}h3{font-size:16px}.number{font-variant-numeric:tabular-nums;white-space:nowrap}.muted{color:var(--muted)}.small{font-size:13px}.hidden{display:none!important}.wrap{max-width:1680px;margin:0 auto;padding:0 32px}.top{background:var(--nav);color:#fff}.top-row{display:flex;justify-content:space-between;align-items:center;height:61px;gap:14px}.brand,.top-info,.header-actions,.tag,.inline,.nav-list{display:flex;align-items:center;gap:10px}.brand{font-size:20px;font-weight:700;letter-spacing:.045em;white-space:nowrap}.brand-icon{width:29px;height:29px;border:2px solid #67d2bc;border-radius:6px;position:relative;flex:0 0 auto}.brand-icon:before{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:5px;border:2px solid #67d2bc;border-radius:50%}.top-info{font-size:13px;color:#cbdae6;white-space:nowrap}.demo-tag{border:1px solid #667d91;border-radius:4px;color:#e1f0f7;padding:3px 8px}.navigation{background:#fff;border-bottom:1px solid var(--rule)}.nav-list{gap:25px;overflow-x:auto}.nav-list button{position:relative;border:0;background:none;padding:13px 1px 12px;white-space:nowrap;color:#4f6071;font-size:14px}.nav-list button[aria-current=page]{color:var(--teal);font-weight:700}.nav-list button[aria-current=page]:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--teal);border-radius:2px 2px 0 0}
-main.wrap{padding-top:24px;padding-bottom:35px}.page-head{display:flex;justify-content:space-between;gap:19px;align-items:center;margin-bottom:18px}.page-head p{font-size:14px;color:var(--muted);margin-top:4px}.header-actions{flex-wrap:wrap;justify-content:flex-end}.status-summary{display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:14px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:.07em}.tone-normal{color:var(--green)}.tone-high{color:var(--red)}.tone-medium{color:var(--amber)}.tone-idle{color:#54677c}.tag{display:inline-flex;gap:4px;font-size:13px;line-height:1.15;white-space:nowrap;padding:4px 7px;border-radius:4px;font-weight:600}.tag.normal{background:#e9f5ef;color:#09664e}.tag.high{background:#fcefed;color:#ae322f}.tag.medium{background:#fff3dd;color:#8b510b}.tag.idle{background:#eaf0f5;color:#4e6377}.btn{border:1px solid var(--rule);border-radius:5px;background:white;color:var(--ink);padding:7px 12px;font-weight:600;font-size:14px;white-space:nowrap}.btn:hover:not(:disabled){background:#edf5f4;border-color:#bbd4cf}.primary{background:var(--teal);border-color:var(--teal);color:white}.primary:hover:not(:disabled){background:#006658;color:white}.link{background:none;border:0;padding:3px 0;color:var(--teal);font-weight:600}.link:hover{text-decoration:underline}.card{background:var(--white);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow)}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid #ebf0f4}.card-body{padding:15px}.board-scroll{overflow-x:auto;padding-bottom:5px}.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;min-width:960px}
-.station{min-width:0;overflow:hidden}.station .card-head{padding:10px 12px;min-height:49px}.station h2{font-size:17px}.camera{position:relative;aspect-ratio:16/9;background:#17212a;overflow:hidden;margin:0 10px;border-radius:4px}.camera video{display:block;width:100%;height:100%;object-fit:cover}.camera.alarm:after{content:"";position:absolute;inset:0;border:3px solid #ed5a51;pointer-events:none;animation:alert-border 2s steps(1,end) infinite}.camera-badge{position:absolute;top:7px;left:7px;color:white;background:#172331dd;padding:3px 6px;border-radius:3px;font-size:12px;line-height:1.2}.camera-badge.alert{background:#b53732}.camera-note{position:absolute;left:5px;right:5px;bottom:5px;text-align:center;background:#172331e8;color:#fff;padding:4px 5px;font-size:13px;border-radius:3px}.station-meta{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:9px 11px 8px;font-size:13px;color:var(--muted)}.station-meta strong{color:var(--ink);font-size:16px}.station-meta .link{font-size:12px}.station-meta .tag{margin-left:3px;padding:3px 5px;font-size:12px}.trend{display:block;width:100%;padding:9px 11px 6px;background:white;border:0;border-top:1px solid #e9eff3;text-align:left}.trend:hover{background:#f4faf8}.trend-top{display:flex;align-items:center;justify-content:space-between;gap:3px}.trend-title{font-weight:700;font-size:13px;color:var(--ink)}.trend small{font-size:12px;color:var(--teal);white-space:nowrap}.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.legend .hi{background:#c94843}.legend .me{background:#c18428}.legend .lo{background:#24927c}.trend .legend{gap:8px;margin-top:4px;font-size:12px}.trend canvas{height:60px;width:100%;display:block}.trend-times{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+main.wrap{padding-top:24px;padding-bottom:35px}.page-head{display:flex;justify-content:space-between;gap:19px;align-items:center;margin-bottom:18px}.page-head p{font-size:14px;color:var(--muted);margin-top:4px}.header-actions{flex-wrap:wrap;justify-content:flex-end}.status-summary{display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:14px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:.07em}.tone-normal{color:var(--green)}.tone-high{color:var(--red)}.tone-medium{color:var(--amber)}.tone-idle{color:#54677c}.tag{display:inline-flex;gap:4px;font-size:13px;line-height:1.15;white-space:nowrap;padding:4px 7px;border-radius:4px;font-weight:600}.tag.normal{background:#e9f5ef;color:#09664e}.tag.high{background:#fcefed;color:#ae322f}.tag.medium{background:#fff2a0;color:#695400}.tag.idle{background:#eaf0f5;color:#4e6377}.btn{border:1px solid var(--rule);border-radius:5px;background:white;color:var(--ink);padding:7px 12px;font-weight:600;font-size:14px;white-space:nowrap}.btn:hover:not(:disabled){background:#edf5f4;border-color:#bbd4cf}.primary{background:var(--teal);border-color:var(--teal);color:white}.primary:hover:not(:disabled){background:#006658;color:white}.link{background:none;border:0;padding:3px 0;color:var(--teal);font-weight:600}.link:hover{text-decoration:underline}.card{background:var(--white);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow)}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid #ebf0f4}.card-body{padding:15px}.board-scroll{overflow-x:auto;padding-bottom:5px}.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;min-width:960px}
+.station{min-width:0;overflow:hidden}.station .card-head{padding:10px 12px;min-height:49px}.station h2{font-size:17px}.camera{position:relative;aspect-ratio:16/9;background:#17212a;overflow:hidden;margin:0 10px;border-radius:4px}.camera video{display:block;width:100%;height:100%;object-fit:cover}.camera.alarm:after{content:"";position:absolute;inset:0;border:3px solid #ed5a51;pointer-events:none;animation:alert-border 2s steps(1,end) infinite}.camera-badge{position:absolute;top:7px;left:7px;color:white;background:#172331dd;padding:3px 6px;border-radius:3px;font-size:12px;line-height:1.2}.camera-badge.alert{background:#b53732}.camera-note{position:absolute;left:5px;right:5px;bottom:5px;text-align:center;background:#172331e8;color:#fff;padding:4px 5px;font-size:13px;border-radius:3px}.station-meta{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:9px 11px 8px;font-size:13px;color:var(--muted)}.station-meta strong{color:var(--ink);font-size:16px}.station-meta .link{font-size:12px}.station-meta .tag{margin-left:3px;padding:3px 5px;font-size:12px}.trend{display:block;width:100%;padding:9px 11px 6px;background:white;border:0;border-top:1px solid #e9eff3;text-align:left}.trend:hover{background:#f4faf8}.trend-top{display:flex;align-items:center;justify-content:space-between;gap:3px}.trend-title{font-weight:700;font-size:13px;color:var(--ink)}.trend small{font-size:12px;color:var(--teal);white-space:nowrap}.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.legend .hi{background:#c94843}.legend .me{background:#f2c300}.legend .lo{background:#24927c}.trend .legend{gap:8px;margin-top:4px;font-size:12px}.trend canvas{height:60px;width:100%;display:block}.trend-times{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .home-logs{margin-top:15px}.scroll-table{overflow:auto}.grid-table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:14px}.grid-table th{font-weight:600;color:#516275;background:#f7f9fb}.grid-table td,.grid-table th{padding:10px 14px;border-bottom:1px solid #e8eef2}.grid-table tr:last-child td{border-bottom:0}.grid-table .selected{background:#eef8f7}.grid-table td:last-child,.grid-table th:last-child{text-align:right}.grid-table .empty{color:var(--muted);text-align:left}.bottom-note{font-size:13px;color:var(--muted);margin:10px 1px 0}.filters{display:flex;align-items:end;flex-wrap:wrap;gap:10px 16px;background:#fff;border:1px solid var(--rule);border-radius:7px;padding:11px 13px;margin-bottom:14px}.field{display:grid;gap:4px;color:var(--muted);font-size:13px}.field select,.field input{height:34px;padding:4px 8px;min-width:110px;background:#fff;border:1px solid #cbd7e0;border-radius:4px;color:var(--ink);font-size:14px}.field input[type=number]{width:94px;min-width:74px}.seg{display:flex;gap:0;align-self:end;align-items:center;border:1px solid #ccd7e1;border-radius:5px;overflow:hidden}.seg button{border:0;padding:6px 12px;background:white;color:#40586a;white-space:nowrap;font-size:14px}.seg button[aria-pressed=true]{background:#e3f2ef;color:#06675a;font-weight:700}.seg button+button{border-left:1px solid #ccd7e1}.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.chart-card canvas{display:block;width:100%;height:254px}.chart-card .card-body{padding:8px 14px 11px}.chart-card .card-head{min-height:53px;flex-wrap:wrap}.wide-chart canvas{height:305px}.standalone{margin-top:14px}.info-strip{padding:9px 12px;border-radius:5px;background:#eaf3f5;color:#294f59;font-size:14px;margin:0 0 13px}.details-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px;align-items:start}.clip{display:block;width:100%;background:#19242f;max-height:350px;aspect-ratio:16/9;border-radius:4px}.player-copy{display:grid;gap:6px;margin-top:9px}.report{display:grid;gap:12px}.report p{color:var(--muted);margin-top:4px}.controls-row{display:flex;gap:13px;flex-wrap:wrap;align-items:end}.allowed{color:var(--green);margin-top:9px}.error{color:var(--red);margin-top:9px}.status-tip{min-height:1.3em;margin-top:8px;font-size:13px;color:var(--muted)}.threshold-form{margin-top:14px}.tip{position:fixed;z-index:10;background:#20334a;color:white;font-size:13px;line-height:1.6;padding:6px 9px;border-radius:5px;pointer-events:none;white-space:pre;box-shadow:0 3px 12px #15253850}.notice{position:fixed;bottom:20px;right:20px;z-index:9;background:#183246;color:white;font-size:14px;padding:8px 13px;border-radius:5px;box-shadow:0 3px 12px #15253855}.dim{color:var(--muted);font-size:14px}.tap-note{display:none}
 @keyframes alert-border{0%,100%{border-color:#f96a62}50%{border-color:#de4d4380}}
 @media(prefers-reduced-motion:reduce){.camera.alarm:after{animation:none;border-color:#ed5a51}}
@@ -17,9 +17,36 @@ main.wrap{padding-top:24px;padding-bottom:35px}.page-head{display:flex;justify-c
 .roi-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #live-summary{margin:-4px 0 11px}.trend-times{gap:6px}.distribution .trend-title{line-height:1.25}
 .parameter-group{min-width:0;margin:0 0 16px;padding:10px 12px 12px;border:1px solid var(--rule);border-radius:5px}.parameter-group legend{padding:0 5px;font-weight:700;font-size:14px}.parameter-group p{margin-top:6px}.parameter-group .controls-row{row-gap:8px}
-.live-trace,.distribution{padding:10px 11px 8px;border-top:1px solid #e9eff3}.live-trace h3{font-size:13px}.live-trace .legend,.distribution .legend{gap:7px;font-size:11px;margin-top:5px}.live-trace canvas{height:166px;width:100%;display:block;margin-top:3px}.legend .offset{background:#216bb3}.legend .pin{background:#7652a5}.legend .limit{width:12px;height:0;border-top:2px dashed var(--red);vertical-align:middle}.live-filter{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}.live-filter select{border:1px solid #cbd7e0;border-radius:4px;padding:5px 7px;background:white;color:var(--ink)}.distribution .trend{padding:2px 0 0;border:0}.distribution .trend:hover{background:#f4faf8}.pin-info{display:inline-flex;gap:6px;align-items:center;justify-self:end}.pin-toggle{display:inline-flex;align-items:center;gap:3px;color:#65438e;background:white;border:1px solid #d8cbe8;border-radius:4px;font-size:11px;padding:3px 6px;line-height:1.15;white-space:nowrap}.pin-toggle:hover,.pin-toggle[aria-expanded=true]{background:#f2ebf8}.pin-icon{display:inline-block;position:relative;width:7px;height:9px;border:1px solid currentColor;border-radius:2px 2px 0 0;margin-bottom:2px}.pin-icon:after{content:"";position:absolute;height:3px;border-left:1px solid currentColor;top:7px;left:2px}.pin-count{color:#65438e;font-size:11px;white-space:nowrap}.distribution .limit-note{color:#9b3938;font-size:11px;white-space:nowrap}.station-meta .pin-status{flex:1 0 100%;white-space:normal}.pin-status.overdue{color:var(--red);font-weight:700}.vertical-station{min-width:0;scroll-margin-top:14px}.vertical-station:focus{outline:2px solid var(--teal);outline-offset:2px}.vertical-station .chart-card{box-shadow:none;border:0;border-radius:0;border-top:1px solid #e9eff3}.vertical-station .chart-card .card-head{min-height:38px;padding:8px 14px}.vertical-station .chart-card h3{font-size:14px}.vertical-station .chart-card canvas{height:174px}.vertical-station .chart-card .card-body{padding-top:4px}
+.live-trace,.distribution{padding:10px 11px 8px;border-top:1px solid #e9eff3}.live-trace h3{font-size:13px}.live-trace .legend,.distribution .legend{gap:7px;font-size:11px;margin-top:5px}.live-trace canvas{height:166px;width:100%;display:block;margin-top:3px}.legend .offset{background:#216bb3}.legend .pin{background:#7652a5}.legend .limit{width:12px;height:0;border-top:2px dashed var(--red);vertical-align:middle}.live-filter{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}.live-filter select{border:1px solid #cbd7e0;border-radius:4px;padding:5px 7px;background:white;color:var(--ink)}.distribution .trend{padding:2px 0 0;border:0}.distribution .trend:hover{background:#f4faf8}.pin-info{display:inline-flex;gap:6px;align-items:center;justify-self:end}.pin-toggle{display:inline-flex;align-items:center;gap:3px;color:#65438e;background:white;border:1px solid #d8cbe8;border-radius:4px;font-size:11px;padding:3px 6px;line-height:1.15;white-space:nowrap}.pin-toggle:hover,.pin-toggle[aria-expanded=true]{background:#f2ebf8}.pin-icon{display:inline-block;position:relative;width:7px;height:9px;border:1px solid currentColor;border-radius:2px 2px 0 0;margin-bottom:2px}.pin-icon:after{content:"";position:absolute;height:3px;border-left:1px solid currentColor;top:7px;left:2px}.pin-count{color:#65438e;font-size:11px;white-space:nowrap}.distribution .limit-note{color:#9b3938;font-size:11px;white-space:nowrap}.station-meta .pin-status{flex:1 0 100%;white-space:normal}.pin-status.overdue{color:var(--red);font-weight:700}.vertical-station{min-width:0;scroll-margin-top:14px}.vertical-station:focus{outline:2px solid var(--teal);outline-offset:2px}.vertical-station .chart-card{box-shadow:none;border:0;border-radius:0;border-top:1px solid #e9eff3}.vertical-station .chart-card .card-head{min-height:38px;padding:8px 14px}.vertical-station .chart-card h3{font-size:14px}.vertical-station .chart-card canvas{height:174px}.vertical-station canvas[id^="vline-"]{height:265px}.vertical-station .chart-card .card-body{padding-top:4px}
 @media(max-width:1020px){.wrap{padding-left:19px;padding-right:19px}.tap-note{display:inline}.details-grid{grid-template-columns:1fr}.panels{grid-template-columns:1fr}}
 @media(max-width:620px){.wrap{padding-left:13px;padding-right:13px}.top-row{height:55px}.brand{font-size:17px}.top-info time{display:none}.page-head{align-items:start;flex-direction:column;gap:8px}.nav-list{gap:20px}.board{min-width:1000px}.status-summary{font-size:13px;gap:8px}.header-actions{justify-content:flex-start}.grid-table th,.grid-table td{padding:9px 11px}.page-head p{font-size:13px}}
+ 
+.heat-scroll {overflow-x:auto; padding:18px 14px 0}
+.heat-layout {display:grid; grid-template-columns:minmax(0,1fr) 76px; align-items:start; min-width:910px; gap:12px}
+.heat-grid {display:grid; grid-template-columns:72px repeat(24,minmax(0,1fr)); grid-template-rows:repeat(4,76px) 34px; align-items:stretch}
+.heat-grid .row-name, .hour-name {display:flex;align-items:center;justify-content:center;color:#3c5162;font-size:14px;font-variant-numeric:tabular-nums}
+.heat-grid .row-name {justify-content:start;position:sticky;left:0;background:white;z-index:1}
+.heat-cell {border:0; padding:0; background:var(--cell)}
+.heat-cell:hover,.heat-cell:focus-visible {box-shadow: inset 0 0 0 2px #132937;outline:none}
+.heat-cell[aria-pressed=true] {box-shadow:inset 0 0 0 2px #142435,inset 0 0 0 4px #fff}
+.hour-name.current {color:#06675a;font-weight:700;border-bottom:2px solid #087969}
+.heat-key {display:flex;gap:8px;height:304px}
+.heat-gradient {width:17px;border:1px solid #52657666}
+.heat-labels {display:flex;flex-direction:column;justify-content:space-between;color:#445d70;font-size:13px}
+.axis-label {text-align:center;font-size:14px;color:#526576;margin:4px 0 14px}
+.heat-hint {color:#4f6578;font-size:14px;margin:0 14px 14px;min-height:22px}
+.heat-select {margin-left:auto}
+.heat-select button {padding:6px 14px}
+.ai-grid {display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.report section+section {border-top:1px solid #dde5ea;padding-top:13px}
+.report .grid-table th,.report .grid-table td {padding:8px 10px}
+.report .grid-table {margin-top:9px}
+.report .peak {background:#eaf6f3;color:#105e54;border-radius:5px;padding:10px 12px;margin-top:10px}
+.report .small {line-height:1.65}
+.report .percent-value {font-variant-numeric:tabular-nums;color:#435e70;margin-left:6px}
+.report .hi-text {font-weight:600;color:#ad332c}
+@media(max-width:1120px){.ai-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.heat-select{margin-left:0}.heat-select button{padding:6px 9px}.report .grid-table td,.report .grid-table th{padding:8px}}
 </style>
 </head>
 <body>
@@ -36,20 +63,20 @@ const TODAY = '2026-12-12';
 const DEMO_START = Date.parse(`${TODAY}T10:40:20+08:00`);
 const OPENED_AT = performance.now();
 const DEMO_CYCLE = 930;
-const NAV = [['live','实时监控'],['vertical','纵向统计'],['horizontal','横向对比'],['events','录像与日志'],['ai','AI 分析'],['settings','参数设置']];
+const NAV = [['live','实时监控'],['vertical','按天统计'],['horizontal','按时段统计'],['events','录像与日志'],['ai','AI 分析'],['settings','参数设置']];
 const STATIONS = [420,550,380,744].map((phase,i)=>({id:i+1,phase}));
 let events = [
-  {id:'A-003',station:3,time:'10:36:24',type:'人工操作',message:'识别到人工操作画面，自动暂停晃动检测。',seek:0.8},
-  {id:'A-002',station:2,time:'10:34:08',type:'晃动告警',message:'连续 3 帧高档，进入 ALERT。',seek:3.2},
-  {id:'A-001',station:1,time:'10:25:56',type:'恢复正常',message:'连续 5 帧中档或低档，解除晃动告警。',seek:5.5}
+  {id:'A-003',station:3,time:'10:36:24',type:'人工干涉',message:'识别到人工干涉画面，自动暂停晃动检测。',seek:0.8},
+  {id:'A-002',station:2,time:'10:34:08',type:'晃动告警',message:'连续 6 帧高档，进入 ALERT。',seek:3.2},
+  {id:'A-001',station:1,time:'10:25:56',type:'正常运行',message:'偏移已降到高档阈值以下，解除晃动告警。',seek:5.5}
 ];
-const state={page:'live',station:1,from:'2026-12-06',to:TODAY,day:TODAY,start:'08:00',end:'09:00',slice:false,days:7,minutes:60,role:'operator',manual:new Set(),eventStation:'all',eventType:'all',eventDate:TODAY,selected:'A-002',report:null,scenario:false};
+const state={page:'live',station:1,from:'2026-12-06',to:TODAY,day:TODAY,start:'08:00',end:'09:00',analysisByPeriod:false,days:7,minutes:60,metric:'high',hour:10,slotComparison:true,slotDate:TODAY,manual:new Set(),eventStation:'all',eventType:'all',eventDate:TODAY,selected:'A-002',report:null,scenario:false};
 const THRESHOLDS = {a:0.040,b:0.080,pin:10,operator:0.8};
 const config = (()=>{try{return JSON.parse(localStorage.getItem('wafer.ui.thresholds')||'{}')||{}}catch{return {}}})();
 const manualPeriods = new Map(STATIONS.map(({id})=>[id,[]]));
 const pinAlerts = new Set();
-const wobble = new Map(STATIONS.map(({id})=>[id,{alert:false,high:0,recovery:0}]));
-const seriesColors = ['#c94843','#c18428','#24927c'];
+const wobble = new Map(STATIONS.map(({id})=>[id,{alert:false,high:0,middle:0}]));
+const seriesColors = ['#c94843','#f2c300','#24927c'];
 let plots=[];let noticeTimer;let flowTimer;let flowIndex=0;let baseStage=null;
 let liveNow=0;
 const stationName = id => `工位 ${String(id).padStart(2,'0')}`;
@@ -63,7 +90,7 @@ const tag = (text,style)=>`<span class="tag ${style}">${text}</span>`;
 const legend = (levels=3)=>`<div class="legend"><span><i class="hi"></i>高档</span><span><i class="me"></i>中档</span>${levels===3?'<span><i class="lo"></i>低档</span>':''}</div>`;
 const thresholds = id=>({...THRESHOLDS,...config[id]});
 const cm = value=>`${value.toFixed(3)} cm`;
-const elapsed = ()=>Math.floor((performance.now()-OPENED_AT)/1000);
+
 const clockTime = (seconds,precision=5)=>new Date(DEMO_START+(seconds+28800)*1000).toISOString().slice(11,11+precision);
 const pinInfo = (key,count)=>`<span class="pin-info"><button type="button" class="pin-toggle" data-action="pin-count" aria-label="查看 Pin 出现次数" aria-controls="pin-count-${key}" aria-expanded="false"><i class="pin-icon" aria-hidden="true"></i>Pin</button><span class="pin-count hidden" id="pin-count-${key}" aria-live="polite">${count} 次</span></span>`;
 const header = (title,sub,actions='')=>`<div class="page-head"><div><h1>${title}</h1><p>${sub}</p></div>${actions?`<div class="header-actions">${actions}</div>`:''}</div>`;
@@ -73,7 +100,7 @@ const field = (label,key,type,min='',max='')=>`<label class="field">${label}<inp
 const ms = d=>Date.parse(d+'T00:00:00Z');
 const asDay = value=>new Date(value).toISOString().slice(0,10);
 const shiftDay = (d,n)=>asDay(ms(d)+86400000*n);
-const during = value=>value>=state.from&&value<=state.to;
+
 
 function dateList(){
   if (!state.from||!state.to||state.from>state.to) return [];
@@ -81,20 +108,46 @@ function dateList(){
   return Array.from({length:n},(_,i)=>shiftDay(state.from,i));
 }
 function timeMinutes(t){const [h,m]=t.split(':').map(Number);return (h*60)+m;}
-function demoRow(station, date, slice=false){
-  const day=Math.floor(ms(date)/86400000);
-  const seed=(day*17+station*13) % 31;
-  const windowHours = (timeMinutes(state.end)-timeMinutes(state.start))/60;
-  const partSeed = (timeMinutes(state.start)%47 + timeMinutes(state.end)%59)/24;
-  const work = slice ? windowHours * (.66+(seed%9)*.037) : 13.5+(seed%15)*.36;
-  const high = 2.8+station*.9+(seed%13)*.59+(slice?partSeed:0);
-  const middle = 12.2+station*.7+(seed%8)*1.25+(slice?partSeed*1.8:0);
-  const pause = Math.max(0, (seed%6-1)*.73);
-  const low = 68-high*.8-middle*.46-pause;
-  const valid = high+middle+low;
-  const pins=station===4?seed%3:seed%2;
-  const pinAppearances=pins+(slice?Math.round(windowHours*3):Math.round(work*3))+(seed%3);
-  return {station,date,work,high,middle,low,pause,valid,other:Math.max(0,100-valid-pause),alarms:seed%4,pins,pinAppearances};
+// 小时明细、按天统计和报告使用同一组演示数据，以实际工作时长加权。
+function hourRow(station,date,hour) {
+  const day = Math.floor(ms(date) / 86400000);
+  const seed = ((day*17 + station*13 + hour*7) % 31 + 31) % 31;
+  const wave = Math.cos((hour-15)*Math.PI/9 + station*.31 + day*.08);
+  const work = (34 + seed%25) / 60;
+  const high = [7,23,4,14][station-1] * (1 + .34*wave) + (seed%7)*.7;
+  const middle = 9 + station*1.3 + (seed%8)*1.2 + 3*wave;
+  const pause = seed%5===0 ? 0 : 1.2 + (seed%6)*.8;
+  const other = 8 + (seed%7)*1.4;
+  const valid = 100 - pause - other;
+  const low = valid - high - middle;
+  const pins = seed%11===0 ? 1 : 0;
+  return {station,date,hour,work,high,middle,low,valid,pause,other,
+    alarms:seed%8===0?1:0,pins,pinAppearances:1 + seed%4};
+}
+
+function summarize(station,rows) {
+  const sum = key => rows.reduce((total,row)=>total+row[key],0);
+  const work = sum('work');
+  if (!work) return null;
+  const result = {station,work,date:rows[0].date,alarms:sum('alarms'),
+    pins:sum('pins'),pinAppearances:sum('pinAppearances')};
+  for (const key of ['high','middle','low','valid','pause','other']) {
+    result[key] = rows.reduce((total,row)=>total+row[key]*row.work,0) / work;
+  }
+  return result;
+}
+
+function demoRow(station,date,slice=false) {
+  const start = slice ? timeMinutes(state.start) : 0;
+  const end = slice ? timeMinutes(state.end) : 1440;
+  const rows = [];
+  for (let hour=Math.floor(start/60);hour*60<end;hour++) {
+    const minutes = Math.min(end,(hour+1)*60) - Math.max(start,hour*60);
+    const row = hourRow(station,date,hour);
+    row.work *= minutes/60;
+    rows.push(row);
+  }
+  return summarize(station,rows);
 }
 function cycleAt(station,time){
   const index=Math.floor((time+station.phase)/DEMO_CYCLE);
@@ -104,7 +157,7 @@ function cycleAt(station,time){
 function stageAt(station,cycle,time){
   if(time>=cycle.unload&&time<cycle.unloadEnd)return '下料';
   if(time<cycle.growth||time>=cycle.unload)return '待机／准备';
-  if(station.id===3&&time>=cycle.start+350&&time<cycle.start+460)return '人工操作';
+  if(station.id===3&&time>=cycle.start+350&&time<cycle.start+460)return '人工干涉';
   return '生长期';
 }
 function offsetAt(station,cycle,time){
@@ -144,7 +197,7 @@ function liveData(station,now,minutes){
 function gradeFor(offset,{a,b}){return offset===null?'—':offset>=b?'高':offset>=a?'中':'低';}
 function distribution(station,now){
   const bucket=state.minutes*5;
-  const start=now-state.minutes*60;
+  const start=Math.floor(now)-state.minutes*60;
   const limits=thresholds(station.id);
   return Array.from({length:12},(_,index)=>{
     const time=start+bucket*index;
@@ -153,18 +206,54 @@ function distribution(station,now){
     return {time,end:time+bucket,high:counts.高*500/bucket,middle:counts.中*500/bucket};
   });
 }
-function sampleWobble(station,time,log=false){
-  if(station.id===2&&baseStage)return false;
+const CONFIRM_FRAMES = 6;
+const SAMPLE_FPS = 12;
+let sampledFrame = 0;
+function resetDetection(detector) {
+  Object.assign(detector,{alert:false,high:0,middle:0});
+}
+function countGrade(detector,grade) {
+  if (grade==='—') {
+    resetDetection(detector);
+    return;
+  }
+  detector.high = grade==='高' ? detector.high+1 : 0;
+  detector.middle = grade==='中' ? detector.middle+1 : 0;
+  if (grade!=='高') detector.alert=false;
+  else if (detector.high>=CONFIRM_FRAMES) detector.alert=true;
+}
+function sampleWobble(station,time,log=false) {
+  if (station.id===2 && baseStage) return false;
   const detector=wobble.get(station.id);
   const wasAlert=detector.alert;
   const grade=gradeFor(offsetAt(station,cycleAt(station,time),time),thresholds(station.id));
-  detector.high=grade==='高'?detector.high+1:0;
-  detector.recovery=grade==='中'||grade==='低'?detector.recovery+1:0;
-  if(grade==='—'||detector.recovery>=5)detector.alert=false;
-  if(detector.high>=3)detector.alert=true;
-  if(!log||grade==='—'||wasAlert===detector.alert)return false;
-  events.unshift({id:`W-${station.id}-${time}`,station:station.id,time:clockTime(time,8),type:detector.alert?'晃动告警':'恢复正常',message:detector.alert?'连续 3 帧高档，进入 ALERT。':'连续 5 帧中档或低档，恢复 NORMAL。',seek:3.2});
+  countGrade(detector,grade);
+  if (!log || grade==='—' || wasAlert===detector.alert) return false;
+  const message=detector.alert?'连续 6 帧高档，进入 ALERT。':'偏移已降到高档阈值以下，解除晃动告警。';
+  events.unshift({id:`W-${station.id}-${time}`,station:station.id,time:clockTime(time,8),
+    type:detector.alert?'晃动告警':'正常运行',message,seek:3.2});
   return true;
+}
+function sampleFrames() {
+  const latest = Math.floor((performance.now()-OPENED_AT)*SAMPLE_FPS/1000);
+  if (latest===sampledFrame) return;
+  // 页面休眠后重新确认，避免用跨间断的帧拼接告警。
+  if (latest-sampledFrame>SAMPLE_FPS) {
+    wobble.forEach(resetDetection);
+    sampledFrame=latest-1;
+  }
+  let changed=false;
+  while (sampledFrame<latest) {
+    const time=++sampledFrame/SAMPLE_FPS;
+    for (const station of STATIONS) {
+      if (sampleWobble(station,time,true)) changed=true;
+    }
+    liveNow=time;
+  }
+  if (state.page==='live') {
+    if (changed) document.getElementById('live-logs').innerHTML=logTable(events.slice(0,4));
+    refreshLiveStatus();
+  }
 }
 function samplePins(now){
   let changed=false;
@@ -173,7 +262,7 @@ function samplePins(now){
     const id=`P-${station.id}-${pin?.start}`;
     if(!pin?.alarm||pinAlerts.has(id))return;
     pinAlerts.add(id);
-    events.unshift({id,station:station.id,time:clockTime(pin.start+pin.limit,8),type:'顶针超时',message:`下料阶段连续看见顶针，达到 ${pin.limit} 秒告警阈值。`,seek:2.3});
+    events.unshift({id,station:station.id,time:clockTime(pin.start+pin.limit,8),type:'顶针告警',message:`下料阶段连续看见顶针，达到 ${pin.limit} 秒告警阈值。`,seek:2.3});
     changed=true;
   });
   return changed;
@@ -190,17 +279,21 @@ function displayStation(station){
   const manual=state.manual.has(id);
   const offset=offsetAt(station,cycle,liveNow);
   const grade=gradeFor(offset,thresholds(id));
-  if(pin?.alarm)return {id,stage,pin,offset,grade,status:'顶针超时',style:'high'};
+  if(pin?.alarm)return {id,stage,pin,offset,grade,status:'顶针告警',style:'high'};
   if(manual)return {id,stage,pin,offset:null,grade:'—',status:'已暂停',style:'idle',note:'手动暂停 · 保留画面'};
   if(id===2&&baseStage)return {id,stage:'生长期',pin:null,...baseStage};
-  if(stage==='人工操作')return {id,stage,pin,offset,grade,status:'自动暂停',style:'idle',note:'人工操作，晃动检测暂停'};
+  if(stage==='人工干涉')return {id,stage,pin,offset,grade,status:'自动暂停',style:'idle',note:'人工干涉，晃动检测暂停'};
   if(stage!=='生长期')return {id,stage,pin,offset,grade,status:stage,style:'idle'};
-  if(wobble.get(id).alert)return {id,stage,pin,offset,grade,status:'晃动告警',style:'high'};
-  if(grade==='高')return {id,stage,pin,offset,grade,status:'高档确认中',style:'medium'};
-  if(grade==='中')return {id,stage,pin,offset,grade,status:'中档警告',style:'medium'};
+  const detector=wobble.get(id);
+  if (detector.alert) return {id,stage,pin,offset,grade,status:'晃动告警',style:'high'};
+  if (grade==='高') return {id,stage,pin,offset,grade,status:`高档确认 ${detector.high}/${CONFIRM_FRAMES}`,style:'medium'};
+  if (grade==='中') {
+    const status=detector.middle>=CONFIRM_FRAMES?'中档警告':`中档确认 ${detector.middle}/${CONFIRM_FRAMES}`;
+    return {id,stage,pin,offset,grade,status,style:'medium'};
+  }
   return {id,stage,pin,offset,grade,status:'正常',style:'normal'};
 }
-function logStyle(type){return type==='晃动告警'||type==='顶针超时'?'high':type==='恢复正常'?'normal':'idle';}
+function logStyle(type){return type==='晃动告警'||type==='顶针告警'?'high':type==='正常运行'?'normal':'idle';}
 function logTable(rows){
   return `<div class="scroll-table"><table class="grid-table"><thead><tr><th>时间</th><th>工位</th><th>事件</th><th>说明</th><th>录像</th></tr></thead><tbody>${rows.length?rows.map(row=>`<tr ${state.page==='events'&&row.id===state.selected?'class="selected"':''}><td class="number">${row.time}</td><td>${stationName(row.station)}</td><td>${tag(row.type,logStyle(row.type))}</td><td>${row.message}</td><td><button type="button" class="link" data-action="replay" data-id="${row.id}">查看回放</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">该筛选范围暂无事件。</td></tr>'}</tbody></table></div>`;
 }
@@ -220,7 +313,7 @@ function live(){
         <button class="trend" type="button" data-action="drill" data-id="${id}" aria-label="查看${stationName(id)}近期趋势和历史">
         <span class="legend" data-part="share"></span><canvas id="mini-${id}" role="img" aria-label="${stationName(id)}高档和中档占比"></canvas><span class="trend-top"><span class="trend-times" data-part="times"></span><small>查看历史</small></span></button><p class="limit-note"><span class="legend"><i class="limit"></i>偏移高档线 ${limit}</span></p></section></section>`;
     }).join('')}</div></div>
-    <section class="card home-logs"><div class="card-head"><h2>最近事件</h2><div class="inline">${button(state.scenario?'停止告警演示':'演示告警恢复','simulate')}${button('全部日志','all-events')}</div></div><div id="live-logs">${logTable(events.slice(0,4))}</div></section>
+    <section class="card home-logs"><div class="card-head"><h2>最近事件</h2><div class="inline">${button(state.scenario?'停止告警演示':'演示晃动告警','simulate')}${button('全部日志','all-events')}</div></div><div id="live-logs">${logTable(events.slice(0,4))}</div></section>
     ${helpLine('蓝线按生长周期分段，暂停期间留空。Pin 只在下料阶段计时，从出现到消失记一次。演示曲线和告警为模拟数据。')}`;
 }
 function refreshLiveStatus(){
@@ -228,7 +321,7 @@ function refreshLiveStatus(){
   const alarms=active.filter(s=>s.status==='晃动告警').length;
   const pins=active.filter(s=>s.pin?.alarm).length;
   const paused=active.filter(s=>s.status==='已暂停'||s.status==='自动暂停').length;
-  document.getElementById('live-summary').innerHTML=`<span><span class="dot tone-normal"></span>4 路演示画面</span><span><span class="dot tone-high"></span>${alarms} 个晃动告警</span><span>${pins} 个 Pin 超时</span><span>${paused} 个暂停</span>`;
+  document.getElementById('live-summary').innerHTML=`<span><span class="dot tone-normal"></span>4 路演示画面</span><span><span class="dot tone-high"></span>${alarms} 个晃动告警</span><span>${pins} 个顶针告警</span><span>${paused} 个暂停</span>`;
   active.forEach(s=>{
     const card=document.querySelector(`[data-station="${s.id}"]`);
     const part=name=>card.querySelector(`[data-part="${name}"]`);
@@ -236,97 +329,225 @@ function refreshLiveStatus(){
     part('offset').innerHTML=`当前偏移 <strong class="number">${s.offset===null?'—':cm(s.offset)}</strong>${s.grade==='—'?'':tag(s.grade+'档',({高:'high',中:'medium',低:'normal'})[s.grade])}`;
     const pin=part('pin');
     pin.classList.toggle('overdue',Boolean(s.pin?.alarm));
-    pin.textContent=s.pin?s.pin.seconds===null?`Pin 未出现 · 超时阈值 ${s.pin.limit} 秒`:`Pin 已持续 ${s.pin.seconds} / ${s.pin.limit} 秒${s.pin.alarm?' · 超时':''}`:'Pin 仅在下料阶段计时';
+    pin.textContent=s.pin?s.pin.seconds===null?`Pin 未出现 · 告警阈值 ${s.pin.limit} 秒`:`Pin 已持续 ${Math.floor(s.pin.seconds)} / ${s.pin.limit} 秒${s.pin.alarm?' · 告警':''}`:'Pin 仅在下料阶段计时';
     card.querySelector('.camera').classList.toggle('alarm',s.style==='high');
     const badge=card.querySelector('.camera-badge');
     badge.classList.toggle('alert',s.style==='high');
     badge.textContent=s.badge||(s.status==='晃动告警'?'ALERT':s.status.startsWith('高档确认')?s.status:s.stage);
     const note=card.querySelector('.camera-note');
-    note.textContent=s.pin?.alarm?'下料阶段 · 顶针超时':s.note||'';
+    note.textContent=s.pin?.alarm?'下料阶段 · 顶针告警':s.note||'';
     note.classList.toggle('hidden',!note.textContent);
   });
 }
 function datesFilter(){
-  return field('起始日期','from','date')+field('结束日期','to','date')+field('最近天数','days','number','1','31');
+  return field('起始日期','from','date')+field('结束日期','to','date')+field('统计天数','days','number','1','31');
 }
-function periodSwitch(){return `<div class="seg" aria-label="统计时段"><button type="button" data-action="period" data-value="day" aria-pressed="${!state.slice}">按天</button><button type="button" data-action="period" data-value="slot" aria-pressed="${state.slice}">固定时段</button></div>`;}
-function slotFilter(){return state.slice?field('开始时刻','start','time')+field('结束时刻','end','time'):'';}
+function timeFilter() {
+  return field('开始时刻','start','time')+field('结束时刻','end','time');
+}
+function validTimeRange() {
+  return Boolean(state.start && state.end && state.start < state.end);
+}
 function chartCard(id,title,legendLevels=3,wide=false){return `<section class="card chart-card ${wide?'wide-chart':''}"><div class="card-head"><h2>${title}</h2>${legend(legendLevels)}</div><div class="card-body"><canvas id="${id}" role="img" aria-label="${title}"></canvas></div></section>`;}
 function verticalChart(id,title,legendLevels,count){return `<section class="chart-card"><div class="card-head"><h3>${title}</h3><div class="inline">${legend(legendLevels)}${count===undefined?'':pinInfo(id,count)}</div></div><div class="card-body"><canvas id="${id}" role="img" aria-label="${title}"></canvas></div></section>`;}
 function timeTable(rows,key,isSlot){
   const showStation=key!=='date',showDate=key!=='station';
   return `<div class="scroll-table"><table class="grid-table"><thead><tr>${showStation?'<th>工位</th>':''}${showDate?'<th>日期</th>':''}<th>工作时长</th><th>有效检测</th><th>高 / 中 / 低</th><th>${isSlot?'高档实际时长':'高档折算时长'}</th><th>晃动 / PIN 告警</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${showStation?`<td>${stationName(r.station)}</td>`:''}${showDate?`<td>${r.date}</td>`:''}<td>${duration(r.work)} 小时</td><td>${percent(r.valid)}</td><td>${percent(r.high)} / ${percent(r.middle)} / ${percent(r.low)}</td><td>${duration((isSlot?r.work:24)*r.high/100)} 小时</td><td>${r.alarms} / ${r.pins}</td></tr>`).join(''):`<tr><td colspan="${key==='both'?7:6}" class="empty">请检查日期或时段范围。</td></tr>`}</tbody></table></div>`;
 }
-function selectedRows(station=state.station){
-  if(state.slice&&(!state.start||!state.end||state.start>=state.end))return [];
-  return dateList().map(date=>demoRow(station,date,state.slice));
+function selectedRows(station, byPeriod=false) {
+  if (byPeriod && !validTimeRange()) return [];
+  return dateList().map(date=>demoRow(station,date,byPeriod));
 }
 function vertical(){
-  return header('纵向统计','在同一日期范围内查看四个工位的晃动变化。')+`<div class="filters">${datesFilter()}${periodSwitch()}${slotFilter()}</div>
-    <div class="info-strip">${state.slice?`每天 ${state.start}–${state.end} 使用该时段的实际工作时长。`:'按设备实际工作时长计算占比，以 24 小时折算展示时长。'}</div>
+  return header('按天统计','在同一日期范围内查看四个工位的全天晃动变化。')+`<div class="filters">${datesFilter()}</div>
+    <div class="info-strip">折线纵轴按各工位的占比范围调整。明细以 24 小时折算展示时长。</div>
     <div class="panels">${STATIONS.map(({id})=>{
       const count=selectedRows(id).reduce((total,r)=>total+r.pinAppearances,0);
-      return `<section class="card vertical-station" id="vertical-${id}" tabindex="-1"><div class="card-head"><h2>${stationName(id)}</h2></div>${state.slice?'':verticalChart(`vline-${id}`,'每日高、中档趋势',2)}${verticalChart(`vbar-${id}`,state.slice?'固定时段高、中、低档占比':'每日高、中、低档占比',3,count)}</section>`;
+      return `<section class="card vertical-station" id="vertical-${id}" tabindex="-1"><div class="card-head"><h2>${stationName(id)}</h2></div>${verticalChart(`vline-${id}`,'每日高、中档趋势',2)}${verticalChart(`vbar-${id}`,'每日高、中、低档占比',3,count)}</section>`;
     }).join('')}</div>
-    <section class="card standalone"><div class="card-head"><h2>四工位统计明细</h2></div>${timeTable(STATIONS.flatMap(({id})=>selectedRows(id)),'both',state.slice)}</section>`;
+    <section class="card standalone"><div class="card-head"><h2>四工位统计明细</h2></div>${timeTable(STATIONS.flatMap(({id})=>selectedRows(id)),'both',false)}</section>`;
 }
-function crossRows(){
-  if(!state.day||(state.slice&&(!state.start||!state.end||state.start>=state.end)))return [];
-  return STATIONS.map(s=>demoRow(s.id,state.day,state.slice));
+const METRICS={high:'高档',middle:'中档',low:'低档',combined:'高档＋中档'};
+const hourLabel = hour => String(hour).padStart(2,'0')+':00';
+const hourRange = hour => `${hourLabel(hour)}–${hourLabel(hour+1)}`;
+const heatValue = row => state.metric==='combined' ? row.high+row.middle : row[state.metric];
+const heatColors=['#ffffcc','#ffeda0','#fed976','#feb24c','#fd8d3c','#fc4e2a','#e31a1c','#bd0026','#800026'];
+function heatColor(value,maximum) {
+  const pos=Math.max(0,Math.min(value/maximum,1))*(heatColors.length-1);
+  const index=Math.min(Math.floor(pos),heatColors.length-2);
+  const channels=heatColors.slice(index,index+2).map(color=>color.slice(1).match(/../g).map(hex=>parseInt(hex,16)));
+  const rgb=channels[0].map((channel,i)=>Math.round(channel+(channels[1][i]-channel)*(pos-index)));
+  return `rgb(${rgb.join(',')})`;
 }
-function horizontal(){
-  return header('横向对比','在相同日期和时段下，对比四个工位。')+`<div class="filters">${field('统计日期','day','date')}${periodSwitch()}${slotFilter()}</div>
-    ${chartCard('hbar','四工位高、中、低档占比',3,true)}<section class="card standalone"><div class="card-head"><h2>工位明细</h2></div>${timeTable(crossRows(),'station',state.slice)}</section>`;
+function periodColumns(compare) {
+  if (compare) {
+    if (!validTimeRange()) return [];
+    const range = `${state.start}–${state.end}`;
+    return dateList().map(date=>({
+      key:date,
+      label:shortDate(date),
+      detail:`${date} ${range}`,
+      rows:STATIONS.map(({id})=>demoRow(id,date,true))
+    }));
+  }
+  return Array.from({length:24},(_,hour)=>({
+    key:String(hour),
+    label:String(hour),
+    detail:hourRange(hour),
+    rows:STATIONS.map(({id})=>hourRow(id,state.day,hour))
+  }));
 }
+function selectedPeriod(columns,compare) {
+  const key = compare ? state.slotDate : String(state.hour);
+  return columns.find(column=>column.key===key) ?? columns.at(-1);
+}
+function horizontal() {
+  const compare = state.slotComparison;
+  const modes = `<div class="seg" aria-label="时段视图">
+    <button type="button" data-action="period-view" data-value="compare" aria-pressed="${compare}">多天同一时段</button>
+    <button type="button" data-action="period-view" data-value="hourly" aria-pressed="${!compare}">单日逐小时</button>
+  </div>`;
+  const filters = compare ? datesFilter()+timeFilter() : field('统计日期','day','date');
+  return header('按时段统计','',modes)+`<div class="filters">${filters}${heatMetrics()}</div>`+periodHeatmap(compare);
+}
+function heatMetrics() {
+  const options = Object.entries(METRICS).map(([key,label])=>`<button type="button" data-action="metric"
+    data-value="${key}" aria-pressed="${key===state.metric}">${label}</button>`).join('');
+  return `<div class="seg heat-select" aria-label="晃动等级">${options}</div>`;
+}
+function periodHeatmap(compare) {
+  const columns = periodColumns(compare);
+  const active = selectedPeriod(columns,compare);
+  if (!active) return '<p class="info-strip" role="status">请选择有效日期，并确保开始时刻早于结束时刻。</p>';
+
+  const values = columns.flatMap(column=>column.rows.map(heatValue));
+  const maximum = Math.max(10,Math.ceil(Math.max(...values)/10)*10);
+  const cells = STATIONS.map(({id},i)=>{
+    const name = stationName(id);
+    return `<strong class="row-name">${name}</strong>` + columns.map(column=>{
+      const row = column.rows[i];
+      const value = heatValue(row);
+      const combined = state.metric==='combined' ? `　高档＋中档 ${percent(value)}` : '';
+      const description = `${name}　${column.detail}　高档 ${percent(row.high)}　中档 ${percent(row.middle)}　低档 ${percent(row.low)}${combined}　Pin ${row.pinAppearances} 次`;
+      return `<button type="button" class="heat-cell" data-action="period-cell" data-value="${column.key}"
+        aria-label="${description}" aria-pressed="${column===active}" style="--cell:${heatColor(value,maximum)}"></button>`;
+    }).join('');
+  }).join('');
+  const labels = columns.map(column=>`<span class="hour-name ${column===active?'current':''}"
+    data-period-label="${column.key}">${column.label}</span>`).join('');
+  const legendLabels = Array.from({length:6},(_,i)=>`<span>${maximum-i*maximum/5}%</span>`).join('');
+  const title = compare ? `每天 ${state.start}–${state.end} 各工位${METRICS[state.metric]}晃动占比`
+    : `各工位${METRICS[state.metric]}晃动占比随时段分布`;
+  const hint = '选择色块查看四个工位的明细。占比按各工位在所选时段内的工作时长计算。';
+  const minWidth = compare ? Math.max(670,160+columns.length*51) : 910;
+  return `<section class="card">
+      <div class="card-head"><h2>${title}</h2><span class="muted small">晃动占比（%）</span></div>
+      <div class="heat-scroll">
+        <div class="heat-layout" style="min-width:${minWidth}px">
+          <div class="heat-grid" style="grid-template-columns:72px repeat(${columns.length},minmax(0,1fr))"
+            aria-label="${compare?'四工位多天同一时段热力图':'四工位 24 小时热力图'}">${cells}<span></span>${labels}</div>
+          <div class="heat-key"><div class="heat-gradient" style="background:linear-gradient(to top,${heatColors.join(',')})"></div><div class="heat-labels">${legendLabels}</div></div>
+        </div>
+        <div class="axis-label">${compare?'日期':'小时'}</div>
+      </div>
+      <p class="heat-hint" id="heat-hint">${hint}</p>
+    </section>
+    <section class="card standalone"><div class="card-head"><h2 id="period-title">${active.detail} 工位明细</h2></div>
+      <div id="period-detail">${timeTable(active.rows,'station',true)}</div></section>`;
+}
+function selectPeriod(key) {
+  const compare = state.page==='ai' || state.slotComparison;
+  const column = periodColumns(compare).find(item=>item.key===key);
+  if (!column) return;
+  if (compare) state.slotDate=key;
+  else state.hour=Number(key);
+  PAGE.querySelectorAll('.heat-cell').forEach(cell=>cell.setAttribute('aria-pressed',String(cell.dataset.value===key)));
+  PAGE.querySelectorAll('[data-period-label]').forEach(label=>label.classList.toggle('current',label.dataset.periodLabel===key));
+  document.getElementById('period-title').textContent=column.detail+' 工位明细';
+  document.getElementById('period-detail').innerHTML=timeTable(column.rows,'station',true);
+}
+function showHour(event) {
+  const cell=event.target.closest('.heat-cell');
+  if (cell) document.getElementById('heat-hint').textContent=cell.getAttribute('aria-label');
+}
+PAGE.addEventListener('pointerover',showHour);
+PAGE.addEventListener('focusin',showHour);
 function matchedEvents(){return events.filter(e=>state.eventDate===TODAY&&(state.eventStation==='all'||Number(state.eventStation)===e.station)&&(state.eventType==='all'||state.eventType===e.type));}
 function recordings(){
   const rows=matchedEvents();const active=rows.find(e=>e.id===state.selected)||rows[0];state.selected=active?.id??null;
   const source=active?MEDIA[active.station-1]:null;
   return header('录像与日志','按工位、日期和事件类型筛选，从事件位置回放。')
-    +`<div class="filters">${selectField('工位','eventStation',[['all','全部工位'],...stationOptions])}${field('事件日期','eventDate','date')}${selectField('事件类型','eventType',[['all','全部事件'],...['晃动告警','顶针超时','人工操作','手动暂停','恢复正常'].map(x=>[x,x])])}</div>
+    +`<div class="filters">${selectField('工位','eventStation',[['all','全部工位'],...stationOptions])}${field('事件日期','eventDate','date')}${selectField('事件类型','eventType',[['all','全部事件'],...['晃动告警','顶针告警','人工干涉','手动暂停','正常运行'].map(x=>[x,x])])}</div>
     <div class="details-grid"><section class="card"><div class="card-head"><h2>事件日志</h2><span class="small muted">${rows.length} 条</span></div>${logTable(rows)}</section>
     <section class="card"><div class="card-head"><h2>事件回放</h2>${active?tag(stationName(active.station),'idle'):''}</div><div class="card-body">${active?`<video class="clip" id="player" controls playsinline preload="metadata" poster="${source.poster}" data-seek="${active.seek}"><source type="video/mp4" src="${source.clip}"></video><div class="player-copy"><strong>${active.time} ${active.type}</strong><span class="muted">${active.message}</span><span class="small muted">演示片段，已定位到片段内第 ${active.seek} 秒。</span></div>`:'<p class="dim">选择带录像的事件查看回放。</p>'}</div></section></div>`;
 }
-function reportFor(mode){
-  const rows=mode==='horizontal'?crossRows():selectedRows();
-  if(!rows.length)return null;
-  const largest=rows.reduce((a,b)=>a.high>=b.high?a:b);
-  const smallest=rows.reduce((a,b)=>a.high<=b.high?a:b);
-  const target = x=>mode==='horizontal'?stationName(x.station):x.date;
-  const alarms = rows.reduce((n,x)=>n+x.alarms,0);
-  const pins=rows.reduce((n,x)=>n+x.pins,0);
-  const matching=events.filter(e=>e.type==='晃动告警'||e.type==='顶针超时').filter(e=>mode==='horizontal'?state.day===TODAY:during(TODAY)&&e.station===state.station);
-  return [
-    ['分析范围',`${mode==='horizontal'?`${state.day} 四工位`:`${stationName(state.station)}，${state.from} 至 ${state.to}`}，${state.slice?`${state.start}–${state.end} 的实际运行时段`:'每日按 24 小时折算'}。`],
-    ['主要结论',`${target(largest)}的高档占比最高，为 ${percent(largest.high)}；中档 ${percent(largest.middle)}、低档 ${percent(largest.low)}，工作 ${duration(largest.work)} 小时。`],
-    [mode==='horizontal'?'横向对比':'纵向趋势',rows.length<2?'只有一组有效统计。':`最高与最低相差 ${(largest.high-smallest.high).toFixed(1)} 个百分点。最低为 ${target(smallest)}，高档占比 ${percent(smallest.high)}。`],
-    ['报警与证据',`演示统计中有 ${alarms} 条晃动告警和 ${pins} 条 PIN 超时。${matching.length?`可回放的样例事件：${matching.map(e=>`${stationName(e.station)} ${e.time} ${e.id}`).join('、')}。`:'当前筛选范围没有演示录像索引。'}`],
-    ['数据缺口与复核点',`最高组有效检测占比 ${percent(largest.valid)}，人工操作暂停占比 ${percent(largest.pause)}。复核时结合画面和设备运行信号。`],
-  ];
+function reportRows() {
+  return STATIONS.map(({id})=>summarize(id,selectedRows(id,state.analysisByPeriod))).filter(Boolean);
 }
-function analysis(){
-  const mode=state.aiMode||'horizontal';
-  return header('AI 分析','根据所选工位和时间生成固定格式的演示报告。')+`<div class="filters"><div class="seg"><button type="button" data-action="ai-mode" data-value="horizontal" aria-pressed="${mode==='horizontal'}">横向对比</button><button type="button" data-action="ai-mode" data-value="vertical" aria-pressed="${mode==='vertical'}">纵向统计</button></div>
-    ${mode==='horizontal'?field('统计日期','day','date'):selectField('工位','station',stationOptions)+datesFilter()}${periodSwitch()}${slotFilter()}${button('生成演示报告','report','','primary')}</div>
-    <div class="details-grid">${chartCard('aibar','分析范围内的晃动占比')}<section class="card"><div class="card-head"><h2>分析报告</h2><span class="small muted">演示模板</span></div><div class="card-body report">${state.report?state.report.map(([heading,copy])=>`<section><h3>${heading}</h3><p>${copy}</p></section>`).join(''):'<p class="dim">选好统计范围后，点击「生成演示报告」。</p>'}</div></section></div>`;
+function durationText(hours) {
+  const seconds=Math.round(hours*3600);
+  const h=Math.floor(seconds/3600);
+  const m=Math.floor(seconds%3600/60);
+  const sec=seconds%60;
+  if (h) return `${h} 小时 ${m} 分 ${sec} 秒`;
+  return m?`${m} 分 ${sec} 秒`:`${sec} 秒`;
+}
+function reportFor() {
+  const rows=reportRows();
+  if (!rows.length) return '';
+  const largest=Math.max(...rows.map(row=>row.high));
+  const highest=rows.filter(row=>row.high===largest).map(row=>stationName(row.station));
+  const statistics=rows.map(row=>`<tr><th scope="row">${stationName(row.station)}</th>
+    <td class="hi-text">${percent(row.high)}</td><td>${percent(row.middle)}</td><td>${percent(row.low)}</td></tr>`).join('');
+  const timeCell=(row,key)=>`<td>${durationText(row.work*row[key]/100)}<span class="percent-value">（${percent(row[key])}）</span></td>`;
+  const gaps=rows.map(row=>`<tr><th scope="row">${stationName(row.station)}</th>${timeCell(row,'valid')}${timeCell(row,'pause')}</tr>`).join('');
+  const dates=state.from===state.to?state.from:`${state.from} 至 ${state.to}`;
+  const period=state.analysisByPeriod?`每天 ${state.start}–${state.end}`:'全天';
+  return `<section><h3>分析范围</h3><p>${dates}，${period}，共 4 个工位。</p></section>
+    <section><h3>主要结论</h3>
+      <div class="scroll-table"><table class="grid-table"><thead><tr><th>工位</th><th>高档</th><th>中档</th><th>低档</th></tr></thead>
+      <tbody>${statistics}</tbody></table></div>
+      <p class="peak"><strong>${highest.join('、')}</strong> 的高档晃动占比${highest.length>1?'并列':''}最高，为 <strong>${percent(largest)}</strong>。</p>
+    </section>
+    <section><h3>数据缺口</h3>
+      <div class="scroll-table"><table class="grid-table"><thead><tr><th>工位</th><th>有效工作时间及占比</th><th>人工干涉时间及占比</th></tr></thead>
+      <tbody>${gaps}</tbody></table></div>
+      <p class="small">有效工作时间为高、中、低三档的合计时长。占比均按各工位实际工作时长计算，剩余时间包括准备、下料等阶段。</p>
+    </section>`;
+}
+function analysis() {
+  const byPeriod = state.analysisByPeriod;
+  const valid = reportRows().length===4;
+  const modes = `<div class="seg" aria-label="AI 统计方式">
+    <button type="button" data-action="analysis-mode" data-value="day" aria-pressed="${!byPeriod}">按天统计</button>
+    <button type="button" data-action="analysis-mode" data-value="slot" aria-pressed="${byPeriod}">按时段统计</button>
+  </div>`;
+  return header('AI 分析','汇总四个工位的晃动等级、有效工作时间和人工干涉时间。',modes)+`
+    <div class="filters">${datesFilter()}${byPeriod?timeFilter():''}
+      ${button('生成演示报告','report','','primary')}${byPeriod&&valid?heatMetrics():''}</div>
+    ${byPeriod&&valid?periodHeatmap(true):''}
+    <div class="ai-grid standalone">${chartCard('aibar','四工位晃动等级占比')}
+      <section class="card"><div class="card-head"><h2>分析报告</h2><span class="small muted">演示模板</span></div>
+      <div class="card-body report" aria-live="polite">${valid?(state.report||'<p class="dim">点击「生成演示报告」查看四个工位的统计结果。</p>'):'<p class="error">请检查日期及起止时刻。</p>'}</div></section>
+    </div>`;
 }
 function parameters(){
-  const c=thresholds(state.station);const editor=state.role==='engineer';
-  const numberField=(label,key,step,min,max='',description='')=>`<label class="field">${label}<input name="${key}" required type="number" step="${step}" min="${min}" ${max?`max="${max}"`:''} ${description?`aria-describedby="${description}"`:''} value="${c[key]}" ${editor?'':'disabled'}></label>`;
-  return header('参数设置','按工位查看阈值。通过演示身份验证参数编辑的界面权限。')+`<div class="filters">${selectField('工位','station',stationOptions)}${selectField('演示账户','role',[['operator','现场操作员'],['engineer','项目方授权账号']])}</div>
-    <section class="card"><div class="card-head"><h2>${stationName(state.station)}阈值</h2>${tag(editor?'演示编辑':'只读',editor?'normal':'idle')}</div><div class="card-body">
-    <p class="dim">现场操作员负责查看和操作检测。阈值由项目方授权账号设置。</p>
+  const c=thresholds(state.station);
+  const numberField=(label,key,step,min,max='',description='')=>`<label class="field">${label}<input name="${key}" required type="number" step="${step}" min="${min}" ${max?`max="${max}"`:''} ${description?`aria-describedby="${description}"`:''} value="${c[key]}"></label>`;
+  return header('参数设置','选择工位后可直接修改参数。设置仅保存在当前浏览器中。')+`
+    <div class="filters">${selectField('工位','station',stationOptions)}</div>
+    <section class="card"><div class="card-head"><h2>${stationName(state.station)}阈值</h2></div><div class="card-body">
     <form id="config" class="threshold-form">
       <fieldset class="parameter-group"><legend>下料阶段 · 顶针 Pin</legend>
         ${numberField('Pin 连续出现时长阈值（秒）','pin','1','1','3600','pin-threshold-help')}
         <p class="small muted" id="pin-threshold-help">仅在下料时计时。顶针连续出现达到设定时长即告警，顶针消失或下料结束时清零。默认 ${THRESHOLDS.pin} 秒。</p>
       </fieldset>
-      <fieldset class="parameter-group"><legend>晃动检测与人工操作</legend><div class="controls-row">
-        ${numberField('低／中阈值 a（cm）','a','0.001','0')}${numberField('中／高阈值 b（cm）','b','0.001','0')}${numberField('人工操作置信度','operator','0.01','0','1')}
+      <fieldset class="parameter-group"><legend>晃动检测与人工干涉</legend><div class="controls-row">
+        ${numberField('低／中阈值 a（cm）','a','0.001','0')}${numberField('中／高阈值 b（cm）','b','0.001','0')}${numberField('人工干涉置信度','operator','0.01','0','1')}
       </div></fieldset>
-      <button type="submit" class="btn primary" ${editor?'':'disabled'}>保存参数</button><p class="status-tip" id="settings-message" aria-live="polite"></p>
+      <button type="submit" class="btn primary">保存参数</button><p class="status-tip" id="settings-message" aria-live="polite"></p>
     </form>
-    <div class="info-strip">晃动告警连续 3 帧高档触发，连续 5 帧中档或低档恢复。演示设置保存在本机浏览器。</div></div></section>`;
+    <div class="info-strip">连续 6 帧中档触发警告，连续 6 帧高档触发告警。偏移降到高档阈值以下时，解除高档告警。</div></div></section>`;
 }
 const renderPage={live,vertical,horizontal,events:recordings,ai:analysis,settings:parameters};
 
@@ -339,14 +560,17 @@ function drawPlot(plot){
   const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
   if(!labels.length){ctx.fillStyle='#596c7d';ctx.textAlign='center';ctx.font='14px sans-serif';ctx.fillText('暂无统计数据',width/2,height/2);return;}
   const left=mini?3:42;const right=width-(mini?4:8);const top=mini?5:13;const bottom=height-(mini?4:42);
-  const overallMax=Math.max(...series.flat()); const maxValue=plot.limit||Math.ceil(Math.max(5,overallMax)/20)*20;
-  const y=v=>bottom-(bottom-top)*v/maxValue;
+  const overallMax=Math.max(...series.flat());
+  const minimumValue=plot.axis?.minimum ?? 0;
+  const maximumValue=plot.axis?.maximum ?? (plot.limit||Math.ceil(Math.max(5,overallMax)/20)*20);
+  const y=v=>bottom-(bottom-top)*(v-minimumValue)/(maximumValue-minimumValue);
   const step=(right-left)/labels.length;
   const x=i=>type==='bar'?left+(i+.5)*step:labels.length>1?left+i*((right-left)/(labels.length-1)):(left+right)/2;
   ctx.strokeStyle='#dfe7ec';ctx.lineWidth=1;ctx.fillStyle='#526576';ctx.font='12px sans-serif';ctx.textAlign='right';ctx.textBaseline='middle';
-  const ticks=mini?3:5;
+  const interval=plot.axis?.interval ?? (maximumValue-minimumValue)/(mini?3:5);
+  const ticks=Math.round((maximumValue-minimumValue)/interval);
   for(let i=0;i<=ticks;i++){
-    const v=i*maxValue/ticks;ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.stroke();
+    const v=minimumValue+i*interval;ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.stroke();
     if(!mini)ctx.fillText(`${v}%`,left-6,y(v));
   }
   series.forEach((values,g)=>{
@@ -375,10 +599,10 @@ function showTip(event,description){
   TIP.style.left=`${Math.max(8,Math.min(event.clientX+12,window.innerWidth-TIP.offsetWidth-8))}px`;
   TIP.style.top=`${Math.max(8,Math.min(event.clientY+10,window.innerHeight-TIP.offsetHeight-8))}px`;
 }
-function plot(id,labels,series,type,{mini=false,description,limit,read}={}){
+function plot(id,labels,series,type,{mini=false,description,limit,axis,read}={}){
   const canvas=document.getElementById(id);
   if(!canvas)return;
-  const item={canvas,labels,series,type,mini,limit,description};
+  const item={canvas,labels,series,type,mini,limit,axis,description};
   const update=()=>{if(read)Object.assign(item,read());drawPlot(item);};
   plots.push(update);update();
   canvas.addEventListener('pointermove',event=>{
@@ -469,6 +693,19 @@ function liveCharts(station){
     return {labels:rows.map(r=>clockTime(r.time)),series,description:i=>`${clockTime(rows[i].time)}–${clockTime(rows[i].end)}\n高档 ${percent(rows[i].high)}  中档 ${percent(rows[i].middle)}`};
   }});
 }
+function dailyTrendAxis(series) {
+  const values = series.flat();
+  if (!values.length) return undefined;
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = Math.max(6,max-min+2);
+  const interval = [1,2,5,10,20].find(step=>step*5>=span) ?? 20;
+  return {
+    minimum:Math.max(0,Math.floor((min-1)/interval)*interval),
+    maximum:Math.min(100,Math.ceil((max+1)/interval)*interval),
+    interval
+  };
+}
 function drawCharts(){
   if(state.page==='live'){
     STATIONS.forEach(liveCharts);
@@ -477,15 +714,15 @@ function drawCharts(){
     STATIONS.forEach(({id})=>{
       const rows=selectedRows(id);const labels=rows.map(r=>shortDate(r.date));
       const values=['high','middle','low'].map(key=>rows.map(r=>r[key]));
-      plot(`vline-${id}`,labels,values.slice(0,2),'line',{limit:40});
-      plot(`vbar-${id}`,labels,values,'bar',{limit:80,description:i=>`${rows[i].date}\n高档 ${percent(rows[i].high)}  中档 ${percent(rows[i].middle)}  低档 ${percent(rows[i].low)}\nPin 出现 ${rows[i].pinAppearances} 次`});
+      const trends = values.slice(0,2);
+      plot(`vline-${id}`,labels,trends,'line',{axis:dailyTrendAxis(trends)});
+      plot(`vbar-${id}`,labels,values,'bar',{limit:100,description:i=>`${rows[i].date}\n高档 ${percent(rows[i].high)}  中档 ${percent(rows[i].middle)}  低档 ${percent(rows[i].low)}\nPin 出现 ${rows[i].pinAppearances} 次`});
     });
   }
-  if(state.page==='horizontal'||state.page==='ai'){
-    const byStation=state.page==='horizontal'||state.aiMode!=='vertical';
-    const rows=byStation?crossRows():selectedRows();
-    plot(state.page==='horizontal'?'hbar':'aibar',rows.map(r=>byStation?stationName(r.station):shortDate(r.date)),
-      ['high','middle','low'].map(key=>rows.map(r=>r[key])),'bar');
+  if(state.page==='ai'){
+    const rows=reportRows();
+    plot('aibar',rows.map(row=>stationName(row.station)),
+      ['high','middle','low'].map(key=>rows.map(row=>row[key])),'bar');
   }
 }
 function drawRois(){
@@ -525,12 +762,7 @@ function render(){
   if(state.page==='live')refreshLiveStatus();
 }
 function tickLive(){
-  const now=elapsed();
   let changed=false;
-  for(let time=Math.max(liveNow+1,now-4);time<=now;time++){
-    STATIONS.forEach(station=>{if(sampleWobble(station,time,true))changed=true;});
-  }
-  liveNow=now;
   if(samplePins(liveNow))changed=true;
   const dateTime=new Date(DEMO_START+liveNow*1000).toISOString();
   const demoClock=document.getElementById('demo-clock');
@@ -540,7 +772,12 @@ function tickLive(){
   if(changed)document.getElementById('live-logs').innerHTML=logTable(events.slice(0,4));
   refreshLiveStatus();plots.forEach(update=>update());
 }
-function stopFlow(){clearInterval(flowTimer);state.scenario=false;baseStage=null;}
+function stopFlow(){
+  clearInterval(flowTimer);
+  state.scenario=false;
+  baseStage=null;
+  resetDetection(wobble.get(2));
+}
 function navigate(page){
   if(page!=='live'&&state.scenario)stopFlow();
   state.page=page;render();window.scrollTo(0,0);
@@ -555,39 +792,58 @@ function toggle(station){
   const periods=manualPeriods.get(station);
   if(active){state.manual.delete(station);periods.at(-1).end=liveNow;}
   else{state.manual.add(station);periods.push({start:liveNow,end:null});}
-  sampleWobble(STATIONS[station-1],liveNow);
+  resetDetection(wobble.get(station));
   const cycle=cycleAt(STATIONS[station-1],liveNow);
-  const inOperation=stageAt(STATIONS[station-1],cycle,liveNow)==='人工操作';
-  events=[{id:`M-${Date.now()}`,station,time:clockTime(liveNow,8),type:active?'恢复正常':'手动暂停',message:active?(inOperation?'解除手动暂停，人工操作识别仍保持自动暂停。':'已解除手动暂停。'):'已手动暂停晃动检测，继续保留样片画面。',seek:0},...events];
+  const inOperation=stageAt(STATIONS[station-1],cycle,liveNow)==='人工干涉';
+  events=[{id:`M-${Date.now()}`,station,time:clockTime(liveNow,8),type:active?(inOperation?'人工干涉':'正常运行'):'手动暂停',message:active?(inOperation?'解除手动暂停，人工干涉识别仍保持自动暂停。':'已解除手动暂停。'):'已手动暂停晃动检测，继续保留样片画面。',seek:0},...events];
   render();announce(active?'已解除手动暂停':'已暂停演示工位');
 }
 function simulate(){
   if(state.scenario){stopFlow();render();return;}
   if(state.manual.delete(2))manualPeriods.get(2).at(-1).end=liveNow;
+  const detector={};
+  resetDetection(detector);
+  const {a,b}=thresholds(2);
   const timeline=[
-    {grade:'高',style:'high',status:'高档确认 1/3',offset:.085},
-    {grade:'高',style:'high',status:'高档确认 2/3',offset:.093},
-    {grade:'高',style:'high',status:'晃动告警',offset:.095},
-    ...['中','低','中','低'].map((grade,i)=>({grade,style:'high',status:'晃动告警',offset:.032,badge:`ALERT · 恢复 ${i+1}/5`})),
-    {grade:'低',style:'normal',status:'恢复正常',offset:.019,badge:'NORMAL'},
+    ...Array.from({length:CONFIRM_FRAMES},(_,i)=>({grade:'高',offset:b+.003+i*.002})),
+    {grade:a===0?'中':'低',offset:a/2}
   ];
   function advance(){
-    baseStage=timeline[flowIndex];
-    if(flowIndex===2||flowIndex===7){
-      const high=flowIndex===2;
-      events=[{id:`S-${Date.now()}`,station:2,time:clockTime(liveNow,8),type:high?'晃动告警':'恢复正常',message:high?'演示第 3 帧高档，进入 ALERT。':'演示第 5 帧中档或低档，恢复 NORMAL。',seek:3.2},...events];
+    const {grade,offset}=timeline[flowIndex];
+    const previous=detector.alert;
+    countGrade(detector,grade);
+    if (grade==='高'&&!detector.alert) {
+      baseStage={grade,offset,style:'medium',status:`高档确认 ${detector.high}/${CONFIRM_FRAMES}`};
+    } else if (detector.alert) {
+      baseStage={grade,offset,style:'high',status:'晃动告警',badge:'ALERT'};
+    } else {
+      baseStage={grade,offset,style:'normal',status:'正常运行'};
     }
-    if(flowIndex===timeline.length-1){clearInterval(flowTimer);setTimeout(()=>{if(state.scenario&&flowIndex===timeline.length-1){stopFlow();render();}},1450);}
-    else flowIndex++;
-    render();
+    if(previous!==detector.alert){
+      events.unshift({id:`S-${Date.now()}`,station:2,time:clockTime(liveNow,8),
+        type:detector.alert?'晃动告警':'正常运行',
+        message:detector.alert?'演示第 6 帧高档，进入 ALERT。':'演示偏移降到高档阈值以下，解除晃动告警。',seek:3.2});
+      document.getElementById('live-logs').innerHTML=logTable(events.slice(0,4));
+    }
+    refreshLiveStatus();
+    plots.forEach(update=>update());
+    flowIndex++;
+    if(flowIndex===timeline.length){
+      clearInterval(flowTimer);
+      flowTimer=setTimeout(()=>{stopFlow();render();},1450);
+    }
   }
-  state.scenario=true;flowIndex=0;advance();flowTimer=setInterval(advance,730);
+  state.scenario=true;
+  flowIndex=0;
+  advance();
+  document.querySelector('[data-action="simulate"]').textContent='停止告警演示';
+  flowTimer=setInterval(advance,730);
 }
 document.addEventListener('click',event=>{
   const control=event.target.closest('[data-action]');if(!control)return;
   const {action,id,value,page}=control.dataset;
   const actions={nav:()=>navigate(page),'all-events':()=>{state.eventStation='all';state.eventType='all';state.eventDate=TODAY;navigate('events');},
-    drill:()=>{state.station=Number(id);state.slice=false;navigate('vertical');const section=document.getElementById(`vertical-${id}`);section.focus({preventScroll:true});section.scrollIntoView({block:'nearest'});},
+    drill:()=>{state.station=Number(id);navigate('vertical');const section=document.getElementById(`vertical-${id}`);section.focus({preventScroll:true});section.scrollIntoView({block:'nearest'});},
     'pin-count':()=>{
       const expand=control.getAttribute('aria-expanded')==='false';
       control.setAttribute('aria-expanded',String(expand));
@@ -595,8 +851,11 @@ document.addEventListener('click',event=>{
       document.getElementById(control.getAttribute('aria-controls')).classList.toggle('hidden',!expand);
     },
     toggle:()=>toggle(Number(id)),replay:()=>replay(id),simulate,
-    period:()=>{state.slice=value==='slot';state.report=null;render();},'ai-mode':()=>{state.aiMode=value;state.report=null;render();},
-    report:()=>{state.report=reportFor(state.aiMode||'horizontal');render();if(!state.report)announce('请检查日期或时段范围。');}};
+    'analysis-mode':()=>{state.analysisByPeriod=value==='slot';state.report=null;render();},
+    metric:()=>{state.metric=value;render();},
+    'period-view':()=>{state.slotComparison=value==='compare';render();},
+    'period-cell':()=>selectPeriod(value),
+    report:()=>{state.report=reportFor();render();if(!state.report)announce('请检查日期或时段范围。');}};
   actions[action]?.();
 });
 document.addEventListener('change',event=>{
@@ -617,17 +876,19 @@ document.addEventListener('change',event=>{
 });
 document.addEventListener('submit',event=>{
   if(event.target.id!=='config')return;
-  event.preventDefault();if(state.role!=='engineer')return;
+  event.preventDefault();
   const proposed=Object.fromEntries([...new FormData(event.target)].map(([k,v])=>[k,Number(v)]));
   const status=document.getElementById('settings-message');
   if(!Number.isFinite(proposed.a)||!Number.isFinite(proposed.b)||proposed.a<0||proposed.a>=proposed.b){status.className='error';status.textContent='请输入 0 ≤ a < b。';return;}
   config[state.station]=proposed;
+  resetDetection(wobble.get(state.station));
   try{localStorage.setItem('wafer.ui.thresholds',JSON.stringify(config));status.textContent='该工位的演示参数已保存在本机浏览器。';}
   catch{status.textContent='已应用到当前预览会话。';}
   status.className='allowed';
 });
 window.addEventListener('resize',()=>{plots.forEach(update=>update());drawRois();});
-for(let time=-4;time<=0;time++)STATIONS.forEach(station=>sampleWobble(station,time));
+STATIONS.forEach(station=>sampleWobble(station,0));
+setInterval(sampleFrames,1000/SAMPLE_FPS);
 samplePins(liveNow);
 render();
 setInterval(tickLive,1000);
