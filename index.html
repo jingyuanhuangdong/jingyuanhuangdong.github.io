@@ -34,6 +34,8 @@ main.wrap{padding-top:24px;padding-bottom:35px}.page-head{display:flex;justify-c
 .heat-gradient {width:17px;border:1px solid #52657666}
 .heat-labels {display:flex;flex-direction:column;justify-content:space-between;color:#445d70;font-size:13px}
 .axis-label {text-align:center;font-size:14px;color:#526576;margin:4px 0 14px}
+.recordings-log .scroll-table {max-height:480px}
+.recordings-log th {position:sticky;top:0;z-index:1}
 .heat-hint {color:#4f6578;font-size:14px;margin:0 14px 14px;min-height:22px}
 .heat-select {margin-left:auto}
 .heat-select button {padding:6px 14px}
@@ -60,17 +62,26 @@ const MEDIA = [{"poster": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//g
 const PAGE = document.getElementById('page');
 const TIP = document.getElementById('tip');
 const TODAY = '2026-12-12';
+const DEMO_MONTH = TODAY.slice(0,7);
 const DEMO_START = Date.parse(`${TODAY}T10:40:20+08:00`);
 const OPENED_AT = performance.now();
 const DEMO_CYCLE = 930;
 const NAV = [['live','实时监控'],['vertical','按天统计'],['horizontal','按时段统计'],['events','录像与日志'],['ai','AI 分析'],['settings','参数设置']];
 const STATIONS = [420,550,380,744].map((phase,i)=>({id:i+1,phase}));
 let events = [
-  {id:'A-003',station:3,time:'10:36:24',type:'人工干涉',message:'识别到人工干涉画面，自动暂停晃动检测。',seek:0.8},
-  {id:'A-002',station:2,time:'10:34:08',type:'晃动告警',message:'连续 6 帧高档，进入 ALERT。',seek:3.2},
-  {id:'A-001',station:1,time:'10:25:56',type:'正常运行',message:'偏移已降到高档阈值以下，解除晃动告警。',seek:5.5}
+  {id:'A-003',station:3,date:TODAY,time:'10:36:24',type:'人工干涉',message:'识别到人工干涉画面，自动暂停晃动检测。',seek:0.8},
+  {id:'A-002',station:2,date:TODAY,time:'10:34:08',type:'晃动告警',message:'连续 6 帧高档，进入 ALERT。',seek:3.2},
+  {id:'A-001',station:1,date:TODAY,time:'10:25:56',type:'正常运行',message:'偏移已降到高档阈值以下，解除晃动告警。',seek:5.5}
 ];
-const state={page:'live',station:1,from:'2026-12-06',to:TODAY,day:TODAY,start:'08:00',end:'09:00',analysisByPeriod:false,days:7,minutes:60,metric:'high',hour:10,slotComparison:true,slotDate:TODAY,manual:new Set(),eventStation:'all',eventType:'all',eventDate:TODAY,selected:'A-002',report:null,scenario:false};
+const archiveEvents = [
+  {id:'H-006',station:4,date:'2026-12-11',time:'15:21:10',type:'顶针告警',message:'下料阶段顶针持续出现，达到 10 秒告警阈值。',seek:2.3},
+  {id:'H-005',station:2,date:'2026-12-08',time:'09:14:32',type:'晃动告警',message:'连续 6 帧高档，进入 ALERT。',seek:3.2},
+  {id:'H-004',station:3,date:'2026-12-04',time:'14:02:18',type:'人工干涉',message:'识别到人工干涉画面，自动暂停晃动检测。',seek:0.8},
+  {id:'H-003',station:1,date:'2026-12-01',time:'16:47:09',type:'正常运行',message:'偏移已降到高档阈值以下，解除晃动告警。',seek:5.5},
+  {id:'H-002',station:4,date:'2026-11-30',time:'11:46:24',type:'顶针告警',message:'下料阶段顶针持续出现，达到 10 秒告警阈值。',seek:2.3},
+  {id:'H-001',station:1,date:'2026-11-18',time:'08:39:57',type:'手动暂停',message:'已手动暂停晃动检测，继续保留样片画面。',seek:0}
+];
+const state={page:'live',station:1,from:'2026-12-06',to:TODAY,day:TODAY,start:'08:00',end:'09:00',analysisByPeriod:false,days:7,minutes:60,metric:'high',hour:10,slotComparison:true,slotDate:TODAY,manual:new Set(),eventStation:'all',eventType:'all',eventMonth:DEMO_MONTH,eventDay:'',selected:'A-002',report:null,scenario:false};
 const THRESHOLDS = {a:0.040,b:0.080,pin:10,operator:0.8};
 const config = (()=>{try{return JSON.parse(localStorage.getItem('wafer.ui.thresholds')||'{}')||{}}catch{return {}}})();
 const manualPeriods = new Map(STATIONS.map(({id})=>[id,[]]));
@@ -91,7 +102,12 @@ const legend = (levels=3)=>`<div class="legend"><span><i class="hi"></i>高档</
 const thresholds = id=>({...THRESHOLDS,...config[id]});
 const cm = value=>`${value.toFixed(3)} cm`;
 
-const clockTime = (seconds,precision=5)=>new Date(DEMO_START+(seconds+28800)*1000).toISOString().slice(11,11+precision);
+const plantDateTime = seconds=>new Date(DEMO_START+(seconds+28800)*1000).toISOString();
+const clockTime = (seconds,precision=5)=>plantDateTime(seconds).slice(11,11+precision);
+const eventDateTime = seconds=>{
+  const stamp=plantDateTime(seconds);
+  return {date:stamp.slice(0,10),time:stamp.slice(11,19)};
+};
 const pinInfo = (key,count)=>`<span class="pin-info"><button type="button" class="pin-toggle" data-action="pin-count" aria-label="查看 Pin 出现次数" aria-controls="pin-count-${key}" aria-expanded="false"><i class="pin-icon" aria-hidden="true"></i>Pin</button><span class="pin-count hidden" id="pin-count-${key}" aria-live="polite">${count} 次</span></span>`;
 const header = (title,sub,actions='')=>`<div class="page-head"><div><h1>${title}</h1><p>${sub}</p></div>${actions?`<div class="header-actions">${actions}</div>`:''}</div>`;
 const button = (title,action, data='',kind='')=>`<button type="button" class="btn ${kind}" data-action="${action}" ${data}>${title}</button>`;
@@ -230,7 +246,7 @@ function sampleWobble(station,time,log=false) {
   countGrade(detector,grade);
   if (!log || grade==='—' || wasAlert===detector.alert) return false;
   const message=detector.alert?'连续 6 帧高档，进入 ALERT。':'偏移已降到高档阈值以下，解除晃动告警。';
-  events.unshift({id:`W-${station.id}-${time}`,station:station.id,time:clockTime(time,8),
+  events.unshift({id:`W-${station.id}-${time}`,station:station.id,...eventDateTime(time),
     type:detector.alert?'晃动告警':'正常运行',message,seek:3.2});
   return true;
 }
@@ -262,7 +278,7 @@ function samplePins(now){
     const id=`P-${station.id}-${pin?.start}`;
     if(!pin?.alarm||pinAlerts.has(id))return;
     pinAlerts.add(id);
-    events.unshift({id,station:station.id,time:clockTime(pin.start+pin.limit,8),type:'顶针告警',message:`下料阶段连续看见顶针，达到 ${pin.limit} 秒告警阈值。`,seek:2.3});
+    events.unshift({id,station:station.id,...eventDateTime(pin.start+pin.limit),type:'顶针告警',message:`下料阶段连续看见顶针，达到 ${pin.limit} 秒告警阈值。`,seek:2.3});
     changed=true;
   });
   return changed;
@@ -295,7 +311,8 @@ function displayStation(station){
 }
 function logStyle(type){return type==='晃动告警'||type==='顶针告警'?'high':type==='正常运行'?'normal':'idle';}
 function logTable(rows){
-  return `<div class="scroll-table"><table class="grid-table"><thead><tr><th>时间</th><th>工位</th><th>事件</th><th>说明</th><th>录像</th></tr></thead><tbody>${rows.length?rows.map(row=>`<tr ${state.page==='events'&&row.id===state.selected?'class="selected"':''}><td class="number">${row.time}</td><td>${stationName(row.station)}</td><td>${tag(row.type,logStyle(row.type))}</td><td>${row.message}</td><td><button type="button" class="link" data-action="replay" data-id="${row.id}">查看回放</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">该筛选范围暂无事件。</td></tr>'}</tbody></table></div>`;
+  const showDate=state.page==='events';
+  return `<div class="scroll-table"><table class="grid-table"><thead><tr><th>${showDate?'日期与时间':'时间'}</th><th>工位</th><th>事件</th><th>说明</th><th>录像</th></tr></thead><tbody>${rows.length?rows.map(row=>`<tr ${showDate&&row.id===state.selected?'class="selected"':''}><td class="number">${showDate?`${row.date} `:''}${row.time}</td><td>${stationName(row.station)}</td><td>${tag(row.type,logStyle(row.type))}</td><td>${row.message}</td><td><button type="button" class="link" data-action="replay" data-id="${row.id}">查看回放</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">该筛选范围暂无事件。</td></tr>'}</tbody></table></div>`;
 }
 function live(){
   const minutes=`<label class="live-filter">趋势范围<select data-field="minutes" aria-label="趋势范围">${searchOptions([15,30,60,120,180].map(n=>[n,`最近 ${n} 分钟`]),state.minutes)}</select></label>`;
@@ -472,14 +489,19 @@ function showHour(event) {
 }
 PAGE.addEventListener('pointerover',showHour);
 PAGE.addEventListener('focusin',showHour);
-function matchedEvents(){return events.filter(e=>state.eventDate===TODAY&&(state.eventStation==='all'||Number(state.eventStation)===e.station)&&(state.eventType==='all'||state.eventType===e.type));}
 function recordings(){
-  const rows=matchedEvents();const active=rows.find(e=>e.id===state.selected)||rows[0];state.selected=active?.id??null;
+  const monthEvents=[...events,...archiveEvents].filter(e=>e.date.slice(0,7)===state.eventMonth);
+  const dates=[...new Set(monthEvents.map(e=>e.date))].sort().reverse();
+  const rows=monthEvents.filter(e=>(!state.eventDay||state.eventDay===e.date)
+    &&(state.eventStation==='all'||Number(state.eventStation)===e.station)
+    &&(state.eventType==='all'||state.eventType===e.type));
+  rows.sort((a,b)=>b.date.localeCompare(a.date)||b.time.localeCompare(a.time));
+  const active=rows.find(e=>e.id===state.selected)||rows[0];state.selected=active?.id??null;
   const source=active?MEDIA[active.station-1]:null;
-  return header('录像与日志','按工位、日期和事件类型筛选，从事件位置回放。')
-    +`<div class="filters">${selectField('工位','eventStation',[['all','全部工位'],...stationOptions])}${field('事件日期','eventDate','date')}${selectField('事件类型','eventType',[['all','全部事件'],...['晃动告警','顶针告警','人工干涉','手动暂停','正常运行'].map(x=>[x,x])])}</div>
-    <div class="details-grid"><section class="card"><div class="card-head"><h2>事件日志</h2><span class="small muted">${rows.length} 条</span></div>${logTable(rows)}</section>
-    <section class="card"><div class="card-head"><h2>事件回放</h2>${active?tag(stationName(active.station),'idle'):''}</div><div class="card-body">${active?`<video class="clip" id="player" controls playsinline preload="metadata" poster="${source.poster}" data-seek="${active.seek}"><source type="video/mp4" src="${source.clip}"></video><div class="player-copy"><strong>${active.time} ${active.type}</strong><span class="muted">${active.message}</span><span class="small muted">演示片段，已定位到片段内第 ${active.seek} 秒。</span></div>`:'<p class="dim">选择带录像的事件查看回放。</p>'}</div></section></div>`;
+  return header('录像与日志','选择月份查看整月事件，也可以按日期、工位和事件类型缩小范围。')
+    +`<div class="filters">${field('月份','eventMonth','month')}${selectField('日期','eventDay',[['','全月'],...dates.map(date=>[date,date])])}${selectField('工位','eventStation',[['all','全部工位'],...stationOptions])}${selectField('事件类型','eventType',[['all','全部事件'],...['晃动告警','顶针告警','人工干涉','手动暂停','正常运行'].map(x=>[x,x])])}</div>
+    <div class="details-grid"><section class="card recordings-log"><div class="card-head"><h2>事件日志</h2><span class="small muted">${rows.length} 条</span></div>${logTable(rows)}</section>
+    <section class="card"><div class="card-head"><h2>事件回放</h2>${active?tag(stationName(active.station),'idle'):''}</div><div class="card-body">${active?`<video class="clip" id="player" controls playsinline preload="metadata" poster="${source.poster}" data-seek="${active.seek}"><source type="video/mp4" src="${source.clip}"></video><div class="player-copy"><strong>${active.date} ${active.time} ${active.type}</strong><span class="muted">${active.message}</span><span class="small muted">演示片段，已定位到片段内第 ${active.seek} 秒。</span></div>`:'<p class="dim">当前筛选范围暂无可回放的事件。</p>'}</div></section></div>`;
 }
 function reportRows() {
   return STATIONS.map(({id})=>summarize(id,selectedRows(id,state.analysisByPeriod))).filter(Boolean);
@@ -767,7 +789,8 @@ function tickLive(){
   const dateTime=new Date(DEMO_START+liveNow*1000).toISOString();
   const demoClock=document.getElementById('demo-clock');
   demoClock.dateTime=dateTime;
-  demoClock.textContent=`${TODAY} ${clockTime(liveNow,8)}`;
+  const stamp=eventDateTime(liveNow);
+  demoClock.textContent=`${stamp.date} ${stamp.time}`;
   if(state.page!=='live')return;
   if(changed)document.getElementById('live-logs').innerHTML=logTable(events.slice(0,4));
   refreshLiveStatus();plots.forEach(update=>update());
@@ -783,8 +806,19 @@ function navigate(page){
   state.page=page;render();window.scrollTo(0,0);
 }
 function replay(id){
-  if(!events.some(e=>e.id===id))return;
-  state.eventStation='all';state.eventType='all';state.eventDate=TODAY;state.selected=id;navigate('events');
+  const entry=events.find(event=>event.id===id)||archiveEvents.find(event=>event.id===id);
+  if(!entry)return;
+  state.selected=id;
+  if(state.page==='events'){
+    const scroll=PAGE.querySelector('.recordings-log .scroll-table').scrollTop;
+    render();
+    PAGE.querySelector('.recordings-log .scroll-table').scrollTop=scroll;
+    PAGE.querySelector('.recordings-log tr.selected button')?.focus({preventScroll:true});
+    return;
+  }
+  state.eventStation='all';state.eventType='all';state.eventDay='';
+  state.eventMonth=entry.date.slice(0,7);
+  navigate('events');
 }
 function toggle(station){
   if(station===2&&state.scenario)stopFlow();
@@ -795,7 +829,7 @@ function toggle(station){
   resetDetection(wobble.get(station));
   const cycle=cycleAt(STATIONS[station-1],liveNow);
   const inOperation=stageAt(STATIONS[station-1],cycle,liveNow)==='人工干涉';
-  events=[{id:`M-${Date.now()}`,station,time:clockTime(liveNow,8),type:active?(inOperation?'人工干涉':'正常运行'):'手动暂停',message:active?(inOperation?'解除手动暂停，人工干涉识别仍保持自动暂停。':'已解除手动暂停。'):'已手动暂停晃动检测，继续保留样片画面。',seek:0},...events];
+  events.unshift({id:`M-${Date.now()}`,station,...eventDateTime(liveNow),type:active?(inOperation?'人工干涉':'正常运行'):'手动暂停',message:active?(inOperation?'解除手动暂停，人工干涉识别仍保持自动暂停。':'已解除手动暂停。'):'已手动暂停晃动检测，继续保留样片画面。',seek:0});
   render();announce(active?'已解除手动暂停':'已暂停演示工位');
 }
 function simulate(){
@@ -820,7 +854,7 @@ function simulate(){
       baseStage={grade,offset,style:'normal',status:'正常运行'};
     }
     if(previous!==detector.alert){
-      events.unshift({id:`S-${Date.now()}`,station:2,time:clockTime(liveNow,8),
+      events.unshift({id:`S-${Date.now()}`,station:2,...eventDateTime(liveNow),
         type:detector.alert?'晃动告警':'正常运行',
         message:detector.alert?'演示第 6 帧高档，进入 ALERT。':'演示偏移降到高档阈值以下，解除晃动告警。',seek:3.2});
       document.getElementById('live-logs').innerHTML=logTable(events.slice(0,4));
@@ -842,7 +876,7 @@ function simulate(){
 document.addEventListener('click',event=>{
   const control=event.target.closest('[data-action]');if(!control)return;
   const {action,id,value,page}=control.dataset;
-  const actions={nav:()=>navigate(page),'all-events':()=>{state.eventStation='all';state.eventType='all';state.eventDate=TODAY;navigate('events');},
+  const actions={nav:()=>navigate(page),'all-events':()=>{state.eventStation='all';state.eventType='all';state.eventDay='';state.eventMonth=eventDateTime(liveNow).date.slice(0,7);navigate('events');},
     drill:()=>{state.station=Number(id);navigate('vertical');const section=document.getElementById(`vertical-${id}`);section.focus({preventScroll:true});section.scrollIntoView({block:'nearest'});},
     'pin-count':()=>{
       const expand=control.getAttribute('aria-expanded')==='false';
@@ -861,8 +895,13 @@ document.addEventListener('click',event=>{
 document.addEventListener('change',event=>{
   const field=event.target.dataset.field;if(!field)return;
   const value=event.target.value;
-  if((field==='from'||field==='to'||field==='day'||field==='eventDate')&&(!value||Number.isNaN(ms(value))))return;
-  if(field==='days'){
+  if((field==='from'||field==='to'||field==='day')&&(!value||Number.isNaN(ms(value))))return;
+  if(field==='eventMonth'){
+    if(value&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(value))return;
+    state.eventMonth=value||eventDateTime(liveNow).date.slice(0,7);
+    state.eventDay='';
+    state.selected=null;
+  }else if(field==='days'){
     state.days=Math.min(31,Math.max(1,Math.trunc(Number(value))||1));state.from=shiftDay(state.to,-state.days+1);
   }else{
     state[field]=field==='station'||field==='minutes'?Number(value):value;
