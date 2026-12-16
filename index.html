@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="四工位晶圆晃动监测界面，含趋势、统计、录像、分析和参数。">
-<title>晶圆晃动监测</title>
+<title>晶圆生产外延工艺系统</title>
 <style>
 :root{color-scheme:light;--bg:#f3f5f8;--white:#fff;--ink:#172435;--muted:#596c7d;--rule:#dce4eb;--nav:#152538;--teal:#087969;--red:#c7433e;--amber:#826800;--green:#18775e;--soft:#eef3f6;--focus:#087b70;--shadow:0 2px 6px #1724350b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-size:15px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}button:disabled,input:disabled{cursor:default;opacity:.57}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #18a69b;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:27px;line-height:1.3;letter-spacing:.015em}h2{font-size:18px}h3{font-size:16px}.number{font-variant-numeric:tabular-nums;white-space:nowrap}.muted{color:var(--muted)}.small{font-size:13px}.hidden{display:none!important}.wrap{max-width:1680px;margin:0 auto;padding:0 32px}.top{background:var(--nav);color:#fff}.top-row{display:flex;justify-content:space-between;align-items:center;height:61px;gap:14px}.brand,.top-info,.header-actions,.tag,.inline,.nav-list{display:flex;align-items:center;gap:10px}.brand{font-size:20px;font-weight:700;letter-spacing:.045em;white-space:nowrap}.brand-icon{width:29px;height:29px;border:2px solid #67d2bc;border-radius:6px;position:relative;flex:0 0 auto}.brand-icon:before{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:5px;border:2px solid #67d2bc;border-radius:50%}.top-info{font-size:13px;color:#cbdae6;white-space:nowrap}.demo-tag{border:1px solid #667d91;border-radius:4px;color:#e1f0f7;padding:3px 8px}.navigation{background:#fff;border-bottom:1px solid var(--rule)}.nav-list{gap:25px;overflow-x:auto}.nav-list button{position:relative;border:0;background:none;padding:13px 1px 12px;white-space:nowrap;color:#4f6071;font-size:14px}.nav-list button[aria-current=page]{color:var(--teal);font-weight:700}.nav-list button[aria-current=page]:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--teal);border-radius:2px 2px 0 0}
@@ -37,6 +37,7 @@ main.wrap{padding-top:24px;padding-bottom:35px}.page-head{display:flex;justify-c
 .recordings-log .scroll-table {max-height:480px}
 .recordings-log th {position:sticky;top:0;z-index:1}
 .recordings-error {margin:0 0 12px}
+.vertical-station .card-head .inline {flex-wrap:wrap}
 .heat-hint {color:#4f6578;font-size:14px;margin:0 14px 14px;min-height:22px}
 .heat-select {margin-left:auto}
 .heat-select button {padding:6px 14px}
@@ -53,7 +54,7 @@ main.wrap{padding-top:24px;padding-bottom:35px}.page-head{display:flex;justify-c
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap top-row"><div class="brand"><span class="brand-icon" aria-hidden="true"></span>晶圆晃动监测</div><div class="top-info"><span class="demo-tag">演示数据</span><time id="demo-clock" datetime="2026-12-12T10:40:20+08:00">2026-12-12 10:40:20</time></div></div></header>
+<header class="top"><div class="wrap top-row"><div class="brand"><span class="brand-icon" aria-hidden="true"></span>晶圆生产外延工艺系统</div><div class="top-info"><span class="demo-tag">演示数据</span><time id="demo-clock" datetime="2026-12-12T10:40:20+08:00">2026-12-12 10:40:20</time></div></div></header>
 <nav class="navigation" aria-label="主要功能"><div class="wrap nav-list" id="tabs"></div></nav>
 <main class="wrap" id="page"></main>
 <div class="tip hidden" id="tip" role="status"></div><div class="notice hidden" id="notice" role="status"></div>
@@ -108,7 +109,14 @@ const eventDateTime = seconds=>{
   const stamp=plantDateTime(seconds);
   return {date:stamp.slice(0,10),time:stamp.slice(11,19)};
 };
-const pinInfo = (key,count)=>`<span class="pin-info"><button type="button" class="pin-toggle" data-action="pin-count" aria-label="查看 Pin 出现次数" aria-controls="pin-count-${key}" aria-expanded="false"><i class="pin-icon" aria-hidden="true"></i>Pin</button><span class="pin-count hidden" id="pin-count-${key}" aria-live="polite">${count} 次</span></span>`;
+const pinRate = (appearances,alarms)=>appearances>0?percent(100*alarms/appearances):'—';
+function pinInfo(key,count,alarms){
+  const showRate=alarms!==undefined;
+  const rate=showRate?pinRate(count,alarms):'';
+  const label=showRate?`Pin 异常占比 ${rate}`:'Pin 出现次数';
+  const details=showRate?`出现 ${count} 次 · 告警 ${alarms} 次`:`${count} 次`;
+  return `<span class="pin-info"><button type="button" class="pin-toggle" data-action="pin-count" data-pin-label="${label}" aria-label="查看 ${label}" aria-controls="pin-count-${key}" aria-expanded="false"><i class="pin-icon" aria-hidden="true"></i>${showRate?`Pin 异常 ${rate}`:'Pin'}</button><span class="pin-count hidden" id="pin-count-${key}" aria-live="polite">${details}</span></span>`;
+}
 const header = (title,sub,actions='')=>`<div class="page-head"><div><h1>${title}</h1><p>${sub}</p></div>${actions?`<div class="header-actions">${actions}</div>`:''}</div>`;
 const button = (title,action, data='',kind='')=>`<button type="button" class="btn ${kind}" data-action="${action}" ${data}>${title}</button>`;
 const selectField = (label,key,opts)=>`<label class="field">${label}<select data-field="${key}">${searchOptions(opts,state[key])}</select></label>`;
@@ -370,7 +378,7 @@ function validTimeRange() {
   return Boolean(state.start && state.end && state.start < state.end);
 }
 function chartCard(id,title,legendLevels=3,wide=false){return `<section class="card chart-card ${wide?'wide-chart':''}"><div class="card-head"><h2>${title}</h2>${legend(legendLevels)}</div><div class="card-body"><canvas id="${id}" role="img" aria-label="${title}"></canvas></div></section>`;}
-function verticalChart(id,title,legendLevels,count){return `<section class="chart-card"><div class="card-head"><h3>${title}</h3><div class="inline">${legend(legendLevels)}${count===undefined?'':pinInfo(id,count)}</div></div><div class="card-body"><canvas id="${id}" role="img" aria-label="${title}"></canvas></div></section>`;}
+function verticalChart(id,title,legendLevels,summary){return `<section class="chart-card"><div class="card-head"><h3>${title}</h3><div class="inline">${legend(legendLevels)}${summary?pinInfo(id,summary.pinAppearances,summary.pins):''}</div></div><div class="card-body"><canvas id="${id}" role="img" aria-label="${title}"></canvas></div></section>`;}
 function timeTable(rows,key,isSlot){
   const showStation=key!=='date',showDate=key!=='station';
   return `<div class="scroll-table"><table class="grid-table"><thead><tr>${showStation?'<th>工位</th>':''}${showDate?'<th>日期</th>':''}<th>工作时长</th><th>有效检测</th><th>高 / 中 / 低</th><th>${isSlot?'高档实际时长':'高档折算时长'}</th><th>晃动 / PIN 告警</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${showStation?`<td>${stationName(r.station)}</td>`:''}${showDate?`<td>${r.date}</td>`:''}<td>${duration(r.work)} 小时</td><td>${percent(r.valid)}</td><td>${percent(r.high)} / ${percent(r.middle)} / ${percent(r.low)}</td><td>${duration((isSlot?r.work:24)*r.high/100)} 小时</td><td>${r.alarms} / ${r.pins}</td></tr>`).join(''):`<tr><td colspan="${key==='both'?7:6}" class="empty">请检查日期或时段范围。</td></tr>`}</tbody></table></div>`;
@@ -381,10 +389,10 @@ function selectedRows(station, byPeriod=false) {
 }
 function vertical(){
   return header('按天统计','在同一日期范围内查看四个工位的全天晃动变化。')+`<div class="filters">${datesFilter()}</div>
-    <div class="info-strip">折线纵轴按各工位的占比范围调整。明细以 24 小时折算展示时长。</div>
+    <div class="info-strip">期间整体占比按各日实际工作时长加权。Pin 异常占比为告警次数 ÷ 出现次数。明细以 24 小时折算展示时长。</div>
     <div class="panels">${STATIONS.map(({id})=>{
-      const count=selectedRows(id).reduce((total,r)=>total+r.pinAppearances,0);
-      return `<section class="card vertical-station" id="vertical-${id}" tabindex="-1"><div class="card-head"><h2>${stationName(id)}</h2></div>${verticalChart(`vline-${id}`,'每日高、中档趋势',2)}${verticalChart(`vbar-${id}`,'每日高、中、低档占比',3,count)}</section>`;
+      const summary=summarize(id,selectedRows(id));
+      return `<section class="card vertical-station" id="vertical-${id}" tabindex="-1"><div class="card-head"><h2>${stationName(id)}</h2></div>${verticalChart(`vline-${id}`,'每日高、中档趋势',2)}${verticalChart(`vbar-${id}`,'每日及期间整体高、中、低档占比',3,summary)}</section>`;
     }).join('')}</div>
     <section class="card standalone"><div class="card-head"><h2>四工位统计明细</h2></div>${timeTable(STATIONS.flatMap(({id})=>selectedRows(id)),'both',false)}</section>`;
 }
@@ -587,7 +595,7 @@ function parameters(){
 const renderPage={live,vertical,horizontal,events:recordings,ai:analysis,settings:parameters};
 
 function drawPlot(plot){
-  const {canvas,series,labels,type,mini}=plot;
+  const {canvas,series,labels,type,mini,summaryColumn}=plot;
   const width=canvas.clientWidth;const height=canvas.clientHeight;
   if(!width||!height)return;
   const dpr=Math.min(2,window.devicePixelRatio||1);
@@ -599,8 +607,12 @@ function drawPlot(plot){
   const minimumValue=plot.axis?.minimum ?? 0;
   const maximumValue=plot.axis?.maximum ?? (plot.limit||Math.ceil(Math.max(5,overallMax)/20)*20);
   const y=v=>bottom-(bottom-top)*(v-minimumValue)/(maximumValue-minimumValue);
-  const step=(right-left)/labels.length;
-  const x=i=>type==='bar'?left+(i+.5)*step:labels.length>1?left+i*((right-left)/(labels.length-1)):(left+right)/2;
+  const last=labels.length-1;
+  const summaryWidth=summaryColumn?Math.max(72,(right-left)/labels.length):0;
+  const dailyRight=right-summaryWidth;
+  const step=(dailyRight-left)/(summaryColumn?last:labels.length);
+  const x=i=>type==='bar'?(summaryColumn&&i===last?dailyRight+summaryWidth/2:left+(i+.5)*step):labels.length>1?left+i*((right-left)/last):(left+right)/2;
+  if(summaryColumn){ctx.fillStyle='#edf6f4';ctx.fillRect(dailyRight,top,summaryWidth,bottom-top);}
   ctx.strokeStyle='#dfe7ec';ctx.lineWidth=1;ctx.fillStyle='#526576';ctx.font='12px sans-serif';ctx.textAlign='right';ctx.textBaseline='middle';
   const interval=plot.axis?.interval ?? (maximumValue-minimumValue)/(mini?3:5);
   const ticks=Math.round((maximumValue-minimumValue)/interval);
@@ -611,8 +623,12 @@ function drawPlot(plot){
   series.forEach((values,g)=>{
     ctx.lineWidth=mini?2:2.3;ctx.fillStyle=ctx.strokeStyle=seriesColors[g];
     if(type==='bar'){
-      const bar=Math.min(28,step/(series.length+1)*.79);
-      values.forEach((v,i)=>{const offset=(g-(series.length-1)/2)*(bar+Math.min(4,bar*.2));ctx.fillRect(x(i)+offset-bar/2,y(v),bar,bottom-y(v));});
+      values.forEach((v,i)=>{
+        const cellWidth=summaryColumn&&i===last?summaryWidth:step;
+        const bar=Math.min(28,cellWidth/(series.length+1)*.79);
+        const offset=(g-(series.length-1)/2)*(bar+Math.min(4,bar*.2));
+        ctx.fillRect(x(i)+offset-bar/2,y(v),bar,bottom-y(v));
+      });
     }else{
       ctx.beginPath();values.forEach((v,i)=>i===0?ctx.moveTo(x(i),y(v)):ctx.lineTo(x(i),y(v)));ctx.stroke();
       if(!mini||values.length===1)values.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(i),y(v),2.6,0,Math.PI*2);ctx.fill();});
@@ -620,13 +636,16 @@ function drawPlot(plot){
   });
   if(!mini){
     ctx.textAlign='center';ctx.fillStyle='#526576';
-    const minimum=Math.max(1,Math.ceil(labels.length*58/(right-left)));
-    labels.forEach((item,i)=>{
-      if(i%minimum===0&&(i<labels.length-1||minimum===1))ctx.fillText(item,Math.min(width-20,Math.max(24,x(i))),bottom+18);
-    });
-    if(minimum>1){const last=labels.length-1;if(last%minimum>=minimum-1)ctx.fillText(labels[last],Math.min(width-22,x(last)),bottom+18);}
+    const labelCount=summaryColumn?last:labels.length;
+    const minimum=Math.max(1,Math.ceil(labelCount*58/(dailyRight-left)));
+    for(let i=0;i<labelCount;i+=minimum){
+      const showLabel=summaryColumn?x(i)+16<=dailyRight:i<last||minimum===1;
+      if(showLabel)ctx.fillText(labels[i],Math.min(width-20,Math.max(24,x(i))),bottom+18);
+    }
+    if(summaryColumn){ctx.font='bold 12px sans-serif';ctx.fillStyle='#236558';ctx.fillText(labels[last],x(last),bottom+18);}
+    else if(minimum>1&&last%minimum>=minimum-1){ctx.fillText(labels[last],Math.min(width-22,x(last)),bottom+18);}
   }
-  plot.hit={left,right,step,top,bottom,x};
+  plot.hit={left,right,dailyRight,step,top,bottom,x};
 }
 function showTip(event,description){
   TIP.textContent=description;
@@ -634,17 +653,18 @@ function showTip(event,description){
   TIP.style.left=`${Math.max(8,Math.min(event.clientX+12,window.innerWidth-TIP.offsetWidth-8))}px`;
   TIP.style.top=`${Math.max(8,Math.min(event.clientY+10,window.innerHeight-TIP.offsetHeight-8))}px`;
 }
-function plot(id,labels,series,type,{mini=false,description,limit,axis,read}={}){
+function plot(id,labels,series,type,{mini=false,description,limit,axis,read,summaryColumn=false}={}){
   const canvas=document.getElementById(id);
   if(!canvas)return;
-  const item={canvas,labels,series,type,mini,limit,axis,description};
+  const item={canvas,labels,series,type,mini,limit,axis,description,summaryColumn};
   const update=()=>{if(read)Object.assign(item,read());drawPlot(item);};
   plots.push(update);update();
   canvas.addEventListener('pointermove',event=>{
     const {labels,series,description}=item;
     if(!item.hit||!labels.length)return;
     const r=canvas.getBoundingClientRect();const px=event.clientX-r.left;
-    const index=type==='bar'?Math.floor((px-item.hit.left)/item.hit.step):Math.round((px-item.hit.left)/(item.hit.right-item.hit.left)*(labels.length-1));
+    if(px<item.hit.left||px>item.hit.right){TIP.classList.add('hidden');return;}
+    const index=type==='bar'?(item.summaryColumn&&px>=item.hit.dailyRight?labels.length-1:Math.floor((px-item.hit.left)/item.hit.step)):Math.round((px-item.hit.left)/(item.hit.right-item.hit.left)*(labels.length-1));
     if(index<0||index>=labels.length){TIP.classList.add('hidden');return;}
     showTip(event,description?description(index):`${labels[index]}\n${series.map((s,g)=>`${['高档','中档','低档'][g]} ${percent(s[index])}`).join('  ')}`);
   });
@@ -752,11 +772,20 @@ function drawCharts(){
   }
   if(state.page==='vertical'){
     STATIONS.forEach(({id})=>{
-      const rows=selectedRows(id);const labels=rows.map(r=>shortDate(r.date));
-      const values=['high','middle','low'].map(key=>rows.map(r=>r[key]));
-      const trends = values.slice(0,2);
+      const rows=selectedRows(id);
+      const labels=rows.map(r=>shortDate(r.date));
+      const levels=['high','middle','low'];
+      const trends=levels.slice(0,2).map(key=>rows.map(r=>r[key]));
       plot(`vline-${id}`,labels,trends,'line',{axis:dailyTrendAxis(trends)});
-      plot(`vbar-${id}`,labels,values,'bar',{limit:100,description:i=>`${rows[i].date}\n高档 ${percent(rows[i].high)}  中档 ${percent(rows[i].middle)}  低档 ${percent(rows[i].low)}\nPin 出现 ${rows[i].pinAppearances} 次`});
+      const summary=summarize(id,rows);
+      const bars=summary?[...rows,summary]:rows;
+      const barLabels=summary?[...labels,'期间整体']:labels;
+      const values=levels.map(key=>bars.map(row=>row[key]));
+      plot(`vbar-${id}`,barLabels,values,'bar',{limit:100,summaryColumn:Boolean(summary),description:i=>{
+        const row=bars[i];
+        const period=row===summary?`期间整体 ${state.from} 至 ${state.to}`:row.date;
+        return `${period}\n高档 ${percent(row.high)}  中档 ${percent(row.middle)}  低档 ${percent(row.low)}\nPin 异常 ${pinRate(row.pinAppearances,row.pins)}（告警 ${row.pins} 次 / 出现 ${row.pinAppearances} 次）`;
+      }});
     });
   }
   if(state.page==='ai'){
@@ -893,7 +922,7 @@ document.addEventListener('click',event=>{
     'pin-count':()=>{
       const expand=control.getAttribute('aria-expanded')==='false';
       control.setAttribute('aria-expanded',String(expand));
-      control.setAttribute('aria-label',expand?'隐藏 Pin 出现次数':'查看 Pin 出现次数');
+      control.setAttribute('aria-label',`${expand?'隐藏':'查看'} ${control.dataset.pinLabel}`);
       document.getElementById(control.getAttribute('aria-controls')).classList.toggle('hidden',!expand);
     },
     replay:()=>replay(id),simulate,
